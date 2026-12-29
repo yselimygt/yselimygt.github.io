@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../data/site';
+const t = ui.tr;
+---
+<Base lang="tr" title={t.nf} noindex>
+  <section class="wrap section"><h1>{t.nf}</h1><p class="lead">{t.nfText}</p><p class="lead"><a class="link" href="/">{t.home}</a></p></section>
+</Base>

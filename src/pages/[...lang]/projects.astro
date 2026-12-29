@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cv from '../../components/Cv.astro';
+import Clip from '../../components/Clip.astro';
+import Cross from '../../components/Cross.astro';
+import { ui, url, toLang, langPaths, projects, moreRepos, contact } from '../../data/site';
+export const getStaticPaths = () => langPaths();
+const lang = toLang(Astro.params.lang);
+const t = ui[lang];
+const dev = projects.filter((p) => p.side === 'dev');
+const big = dev.filter((p) => p.shots);
+const made = ['vipodeck', 'soul-of-mask', 'ortam-takip', 'ev-sunucusu', 'teknofest-iha'].map((id) => dev.find((p) => p.id === id)!);
+const platform = dev.find((p) => p.id === 'innomis-platform')!;
+---
+<Base lang={lang} path="projects/" title={t.devGo} desc={t.devLead} image="/shots/skillraf.webp">
+  <section class="hero wrap">
+    <h1>{t.devH}</h1>
+    <div><p class="lead">{t.devLead}</p><p class="cta"><a class="btn" href={contact.github}>GitHub</a><a class="btn ghost" href={contact.cv[lang]} download>{t.cv}</a></p></div>
+  </section>
+
+  <section class="wrap grid" aria-label={t.projects}>
+    {big.map((p) => (
+      <a class="card" href={url(lang, `project/${p.id}/`)} style={`--glow:${p.glow}`}>
+        <div class="text"><h2>{p.name[lang]}</h2><p>{p.kind[lang]}</p><p class="tech">{p.tech.join(', ')}</p></div>
+        <div class:list={['stage', p.id]}>
+          {p.clip ? <Clip name={p.clip} /> : <img src={`/shots/${p.shots![0]}.webp`} width="1600" height="1000" alt="" />}
+          {p.phone && p.id !== 'mis-connect-web' && <img class="phone" src={`/shots/${p.phone}.webp`} width="640" height="1385" alt="" loading="lazy" />}
+        </div>
+      </a>
+    ))}
+  </section>
+  <section class="wrap made">
+    <h2>{t.made}</h2>
+    <div>
+      {made.map((p) => (
+        <a class={p.id} href={url(lang, `project/${p.id}/`)}>
+          <span class="pic"><img src={`/foto/${p.photos![0][0]}.webp`} width={p.photos![0][1]} height={p.photos![0][2]} alt="" loading="lazy" />{p.render && <small>{t.renderTag}</small>}</span>
+          <h3>{p.name[lang]}</h3><p>{p.kind[lang]}</p><p class="soft">{p.tech.join(', ')}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap repos">
+    <h2>{t.more}</h2>
+    <ul><li><a class="link" href={url(lang, `project/${platform.id}/`)}>{platform.name[lang]}</a><p class="soft">{platform.kind[lang]}</p></li>{moreRepos.map(([n, h, d]) => <li><a class="link" href={h}>{n}</a><p class="soft">{d[lang]}</p></li>)}</ul>
+  </section>
+
+  <Cv lang={lang} side="dev" />
+  <Cross lang={lang} to="design" />
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem clamp(2rem, 5vw, 6rem); align-items: end; padding-block: clamp(3rem, 8vw, 7.5rem) clamp(2.5rem, 5vw, 5rem); }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1rem, 1.6vw, 1.6rem); }
+  .card { position: relative; display: flex; flex-direction: column; min-height: 36rem; border-radius: var(--r); overflow: hidden; text-decoration: none; background: radial-gradient(110% 75% at 100% 0%, var(--glow), transparent 78%), var(--card); }
+  .card:nth-child(3n + 1) { grid-column: 1 / -1; min-height: 44rem; }
+  .text { padding: clamp(1.5rem, 2.8vw, 2.8rem) clamp(1.5rem, 2.8vw, 2.8rem) 0; }
+  .text h2 { font-size: clamp(1.9rem, 3vw, 3rem); }
+  .card:nth-child(3n + 1) h2 { font-size: clamp(2.4rem, 5.4vw, 5.4rem); }
+  .text p { margin-top: 0.6rem; font-size: 1.12rem; }
+  .text .tech { margin-top: 0.15rem; font-size: 1rem; color: var(--soft); }
+  .stage { position: relative; flex: 1; margin: clamp(1.5rem, 3vw, 2.8rem) 0 0 clamp(1.5rem, 2.8vw, 2.8rem); }
+  .stage img, .stage :global(video) { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 0.9rem 0 0; box-shadow: 0 30px 80px #0009, 0 0 0 1px #ffffff1c; transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .card:hover .stage img, .card:hover .stage :global(video), .card:focus-visible .stage img { translate: -10px -10px; }
+  .stage .phone { left: auto; right: 8%; top: 24%; width: clamp(8rem, 25%, 15rem); height: auto; border-radius: 1.5rem; box-shadow: 0 30px 70px #000c, 0 0 0 5px #0b0f1a, 0 0 0 6px #ffffff2e; }
+  .card:hover .stage .phone { translate: 0 -26px; }
+  .stage.takimplus .phone { right: 4%; top: 34%; width: 21%; }
+  .stage.teknofest-ida img { object-position: left bottom; }
+  @media (min-width: 60.01rem) {
+    .card:nth-child(3n + 1) { flex-direction: row; min-height: 40rem; }
+    .card:nth-child(3n + 1) .text { width: 34%; padding-right: 0; }
+    .card:nth-child(3n + 1) .stage { margin: clamp(2rem, 4vw, 4rem) 0 0 clamp(2rem, 7vw, 8rem); }
+    .card:nth-child(3n + 1) .phone { right: auto; left: calc(clamp(8rem, 25%, 13rem) / -1.5); top: auto; bottom: 8%; width: clamp(8rem, 25%, 13rem); }
+  }
+  .made { margin-top: clamp(4rem, 8vw, 8rem); }
+  .made > div { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(2rem, 3.4vw, 3.4rem) clamp(1rem, 1.6vw, 1.6rem); margin-top: clamp(1.8rem, 3.5vw, 3rem); }
+  .made a { grid-column: span 2; text-decoration: none; }
+  .made a:nth-child(-n + 2) { grid-column: span 3; }
+  .pic small { position: absolute; left: 1rem; bottom: 1rem; padding: 0.15rem 0.75rem; border-radius: 99px; background: #060a14cc; font-size: 0.88rem; }
+  .pic { position: relative; display: block; margin-bottom: 1.1rem; aspect-ratio: 1.42; overflow: hidden; border-radius: var(--r); background: var(--card); }
+  .made a:nth-child(-n + 2) .pic { aspect-ratio: 1.6; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .teknofest-iha .pic img { object-position: 50% 42%; }
+  .made a:hover img { scale: 1.04; }
+  .made h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; letter-spacing: -0.03em; }
+  .made p { line-height: 1.45; } .made h3 + p { margin-top: 0.3rem; }
+  .repos { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); margin-top: clamp(3.5rem, 6vw, 6rem); }
+  .repos h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.1; }
+  .repos ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 2rem; }
+  .repos p { margin-top: 0.4rem; font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 60rem) {
+    .hero, .grid, .repos, .repos ul { grid-template-columns: 1fr; }
+    .card, .card:nth-child(3n + 1) { min-height: 27rem; }
+    .made a { grid-column: span 3; } .made a:nth-child(1), .made a:nth-child(2), .made a:last-child { grid-column: 1 / -1; }
+    .card .stage .phone { right: 5%; top: 45%; width: 27%; border-radius: 1rem; }
+  }
+</style>

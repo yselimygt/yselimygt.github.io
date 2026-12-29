@@ -1,0 +1,27 @@
+---
+// Diğer portfolyoya geçiş bandı, o tarafın renkleriyle.
+import { ui, url, image, type Lang } from '../data/site';
+interface Props { lang: Lang; to: 'dev' | 'design' }
+const { lang, to } = Astro.props;
+const t = ui[lang];
+const pics = to === 'design' ? ['innoxa-sor-5', 'webinarlar-11', 'ozel-gunler-5'].map((n) => ({ ...image(n), src: `/works/${n}.webp` })) : ['mis', 'skillraf', 'takimplus'].map((n) => ({ w: 1600, h: 1000, src: `/shots/${n}.webp` }));
+---
+<div class="section wrap">
+  <a class:list={['cross', to]} data-side={to} href={url(lang, to === 'design' ? 'design/' : 'projects/')}>
+    <div><h2>{to === 'design' ? t.toDes : t.toDev}</h2><span class="btn">{to === 'design' ? t.desGo : t.devGo}</span></div>
+    <div class="pics">{pics.map((p) => <img src={p.src} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
+  </a>
+</div>
+<style>
+  .cross { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: 24rem; padding: clamp(1.8rem, 4vw, 4rem); border-radius: var(--r); overflow: hidden; text-decoration: none; }
+  .btn { margin-top: 2rem; }
+  .pics { position: relative; align-self: stretch; }
+  .pics img { position: absolute; top: 50%; left: 50%; border-radius: 0.6rem; box-shadow: 0 25px 60px #0006; transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .design img { width: 13rem; translate: -50% -50%; }
+  .design img:nth-child(1) { translate: -105% -46%; rotate: -8deg; } .design img:nth-child(2) { translate: 5% -46%; rotate: 8deg; }
+  .design:hover img:nth-child(1) { translate: -118% -44%; rotate: -12deg; } .design:hover img:nth-child(2) { translate: 18% -44%; rotate: 12deg; }
+  .dev img { width: 27rem; max-width: 90%; translate: -50% -50%; }
+  .dev img:nth-child(1) { translate: -36% -84%; } .dev img:nth-child(2) { translate: -58% -52%; } .dev img:nth-child(3) { translate: -44% -14%; }
+  .dev:hover img:nth-child(1) { translate: -30% -94%; } .dev:hover img:nth-child(3) { translate: -38% -6%; }
+  @media (max-width: 52rem) { .cross { grid-template-columns: 1fr; } .pics { min-height: 18rem; } .design img { width: 10rem; } }
+</style>

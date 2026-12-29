@@ -1,0 +1,12 @@
+---
+interface Props { lang: 'tr' | 'en' | 'de' }
+const { lang } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  {lang === 'tr' && <Fragment><path fill="#e30a17" d="M0 0h24v24H0z" /><circle cx="10" cy="12" r="5.6" fill="#fff" /><circle cx="11.5" cy="12" r="4.5" fill="#e30a17" /><path fill="#fff" d="m13.6 12 4.3-1.4-2.66 3.66V9.74l2.66 3.66z" /></Fragment>}
+  {lang === 'en' && <Fragment><path fill="#012169" d="M0 0h24v24H0z" /><path stroke="#fff" stroke-width="4.6" d="m0 0 24 24M24 0 0 24" /><path stroke="#c8102e" stroke-width="1.8" d="m0 0 24 24M24 0 0 24" /><path stroke="#fff" stroke-width="7.4" d="M12 0v24M0 12h24" /><path stroke="#c8102e" stroke-width="4.2" d="M12 0v24M0 12h24" /></Fragment>}
+  {lang === 'de' && <Fragment><path d="M0 0h24v8H0z" /><path fill="#d00" d="M0 8h24v8H0z" /><path fill="#ffce00" d="M0 16h24v8H0z" /></Fragment>}
+</svg>
+<style>
+  svg { display: block; width: 1.5rem; height: 1.5rem; border-radius: 50%; box-shadow: 0 0 0 1px #8888; }
+</style>

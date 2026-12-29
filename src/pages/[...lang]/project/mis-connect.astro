@@ -1,0 +1,183 @@
+---
+// MIS CONNECT'26: tasarım ve kodun tek akışta anlatıldığı sayfa. Turuncu bölümler tasarım, camgöbeği bölümler kod.
+import Base from '../../../layouts/Base.astro';
+import Clip from '../../../components/Clip.astro';
+import Certificate from '../../../components/Certificate.astro';
+import { ui, url, toLang, langPaths, image } from '../../../data/site';
+export const getStaticPaths = () => langPaths();
+const lang = toLang(Astro.params.lang);
+const t = ui[lang];
+const s = t.steps;
+const speakers = [5, 10, 15, 20, 25, 30, 35, 40].map((n) => image(`mis-konusmacilar-${n}`));
+const [stage, s2, s3, s4] = ['mis-sunu-9', 'mis-sunu-1', 'mis-sunu-7', 'mis-sunu-12'].map(image);
+const [flag, rollup] = ['mis-baski-1', 'mis-baski-2'].map(image);
+const logos = ['mis-logo-9', 'mis-logo-14', 'mis-logo-30'].map(image);
+// Gerçek bir koda benzemeyen, okunamayan süs karekodu
+let k = 26;
+const rnd = () => (k = (k * 16807) % 2147483647) / 2147483647;
+const eye = (x: number, y: number) => [[0, 0], [14, 0], [0, 14]].some(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
+const dots = Array.from({ length: 441 }, (_, i) => [i % 21, Math.floor(i / 21)]).filter(([x, y]) => !eye(x, y) && rnd() > 0.52);
+---
+<Base lang={lang} side="dev" path="project/mis-connect/" title="MIS CONNECT'26" desc={s.lead} image={`/works/${stage.n}.webp`}>
+  <article class="story">
+    <section class="open wrap">
+      <h1><img src="/works/mis-logo-1.webp" width="1000" height="1000" alt="MIS CONNECT'26, Technology & Career Summit" /></h1>
+      <p class="lead">{s.lead}</p>
+    </section>
+
+    <section class="band d">
+      <div class="wrap two">
+        <div class="say"><p class="tag">{s.drew}</p><h2>{s.c1[0]}</h2><p>{s.c1[1]}</p></div>
+        <div class="logos">{logos.map((l) => <img src={`/works/${l.n}.webp`} width={l.w} height={l.h} alt={l.work.title[lang]} loading="lazy" />)}</div>
+      </div>
+    </section>
+
+    <section class="band d">
+      <div class="wrap say wide"><p class="tag">{s.drew}</p><h2>{s.c2[0]}</h2><p>{s.c2[1]}</p></div>
+      <div class="row" tabindex="0" role="region" aria-label={s.c2[0]}>{speakers.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+    </section>
+
+    <section class="band c">
+      <div class="wrap two flip">
+        <div class="screen"><Clip name="mis" /></div>
+        <div class="say"><p class="tag">{s.coded}</p><h2>{s.c3[0]}</h2><p>{s.c3[1]}</p><p class="go"><a class="btn" href="https://misconnect.innomis.tr/26">{t.website}</a></p></div>
+      </div>
+    </section>
+
+    <section class="band c">
+      <div class="wrap two">
+        <div class="say">
+          <p class="tag">{s.coded}</p><h2>{s.c4[0]}</h2><p>{s.c4[1]}</p>
+          <label class="field"><span>{s.yourName}</span><input type="text" maxlength="28" autocomplete="off" spellcheck="false" placeholder={s.placeholder} data-ad /></label>
+        </div>
+        <div class="gate">
+          <div class="ticket">
+            <div class="stub">
+              <img src="/works/mis-logo-1.webp" width="1000" height="1000" alt="" loading="lazy" />
+              <p class="soft">{s.ticket}</p>
+              <output data-name>{s.placeholder}</output>
+              <p>{s.when}<br />{s.where}</p>
+            </div>
+            <div class="qr" aria-hidden="true">
+              <svg viewBox="-1 -1 23 23">
+                {[[0, 0], [14, 0], [0, 14]].map(([x, y]) => <g transform={`translate(${x} ${y})`}><path fill-rule="evenodd" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z" /></g>)}
+                <path d={dots.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('')} />
+              </svg>
+              <b>{s.sample}</b><i class="beam"></i>
+              <svg class="ok" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" /><path d="M14 25l7 7 14-15" /></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band d">
+      <div class="wrap">
+        <div class="say wide"><p class="tag">{s.drew}</p><h2>{s.c5[0]}</h2><p>{s.c5[1]}</p></div>
+        <div class="hall">
+          <img class="cloth" src={`/works/${flag.n}.webp`} width={flag.w} height={flag.h} alt={flag.work.title[lang]} loading="lazy" />
+          <div class="stage">
+            <img src={`/works/${stage.n}.webp`} width={stage.w} height={stage.h} alt={stage.work.title[lang]} loading="lazy" />
+            <div>{[s2, s3, s4].map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+          </div>
+          <img class="cloth" src={`/works/${rollup.n}.webp`} width={rollup.w} height={rollup.h} alt={rollup.work.title[lang]} loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="band both">
+      <div class="wrap two flip">
+        <Certificate label={s.certAlt} sample={s.sample} name={s.placeholder} />
+        <div class="say">
+          <p class="tag">{s.both}</p><h2>{s.c6[0]}</h2><p>{s.c6[1]}</p>
+          <label class="field"><span>{s.yourName}</span><input type="text" maxlength="28" autocomplete="off" spellcheck="false" placeholder={s.placeholder} data-ad /></label>
+        </div>
+      </div>
+    </section>
+
+    <nav class="wrap ends" aria-label={s.more}>
+      <a href={url(lang, 'project/mis-connect-design/')}>{s.designSide}</a>
+      <a href={url(lang, 'project/mis-connect-web/')}>{s.codeSide}</a>
+    </nav>
+  </article>
+</Base>
+<script>
+  // Yazılan ad yalnızca sayfada kalır; hiçbir yere gönderilmez.
+  const inputs = document.querySelectorAll<HTMLInputElement>('[data-ad]');
+  const outs = document.querySelectorAll<HTMLOutputElement>('[data-name]');
+  const qr = document.querySelector('.qr')!;
+  let wait = 0;
+  inputs.forEach((i) => i.addEventListener('input', () => {
+    const v = i.value.trim();
+    inputs.forEach((x) => { if (x !== i) x.value = i.value; });
+    outs.forEach((o) => (o.textContent = v || i.placeholder));
+    qr.classList.remove('read');
+    clearTimeout(wait);
+    if (v) wait = window.setTimeout(() => qr.classList.add('read'), 650);
+  }));
+</script>
+<style>
+  .story { --o: #ff6a1f; --hot: linear-gradient(90deg, #e5342b, #f7941d); overflow: clip; }
+  .open { display: grid; justify-items: center; text-align: center; padding-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 8vw, 8rem); }
+  .open h1 { width: min(100%, 76rem); }
+  .open img { width: 100%; aspect-ratio: 4 / 1; object-fit: cover; mix-blend-mode: screen; }
+  .open .lead { font-size: clamp(1.25rem, 2.1vw, 1.9rem); line-height: 1.35; color: var(--text); }
+  .band { padding-block: clamp(4.5rem, 9vw, 9rem); }
+  .d { background: #000; --tint: var(--o); }
+  .c { background: #081124; --tint: var(--cyan); }
+  .d + .d, .c + .c { padding-top: 0; }
+  .both { background: linear-gradient(100deg, #1d0a02, #000 40%, #06172a); --tint: #fff; }
+  .two { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+  .flip { grid-template-columns: 1.35fr 1fr; }
+  .say h2 { font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
+  .say > p:not(.tag, .go) { max-width: 33rem; margin-top: 1.2rem; font-size: 1.18rem; color: #c3c8d4; }
+  .tag { margin-bottom: 0.9rem; font-weight: 600; color: var(--tint); }
+  .go { margin-top: 1.8rem; }
+  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(0.6rem, 1vw, 1rem); }
+  .logos img { width: 100%; aspect-ratio: 1.6; object-fit: contain; padding: 0 9%; background: #fff; border-radius: 0.6rem; }
+  .logos img:first-child { grid-column: 1 / -1; aspect-ratio: 2.1; object-fit: cover; padding: 0 12%; background: #000; border: 1px solid #262626; }
+  .row { display: flex; gap: clamp(0.7rem, 1.2vw, 1.2rem); margin-top: clamp(2.2rem, 4vw, 4rem); padding-inline: var(--gut); overflow-x: auto; scrollbar-width: thin; scrollbar-color: #444 #000; padding-bottom: 1rem; }
+  .row img { flex: 1 0 11.5rem; width: 11.5rem; min-width: 0; border-radius: 0.5rem; }
+  .screen { border-radius: 0.9rem; overflow: hidden; box-shadow: 0 40px 100px #000b, 0 0 0 1px #ffffff1c; }
+  .screen :global(video) { display: block; width: 100%; height: auto; }
+  .field { display: grid; gap: 0.45rem; max-width: 24rem; margin-top: 2rem; font-weight: 600; }
+  .field input { min-height: 3.3rem; padding: 0.6rem 1.1rem; border: 1.5px solid #4a5670; border-radius: 0.8rem; background: #0006; color: #fff; font: inherit; font-size: 1.15rem; }
+  .field input::placeholder { color: #8f9bb3; }
+  .field input:focus-visible { border-color: var(--tint); outline: 3px solid color-mix(in srgb, var(--tint) 45%, transparent); outline-offset: 2px; }
+  .gate { perspective: 1400px; }
+  .ticket { --cut: 60%; display: grid; grid-template-columns: var(--cut) 1fr; background: #000 radial-gradient(90% 130% at 0% 0%, #3a1405, transparent 70%); border-radius: 1.2rem; rotate: y -11deg; box-shadow: 0 50px 110px #000c, 0 0 0 1px #ffffff24;
+    mask: radial-gradient(circle 0.9rem at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 0.9rem at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+  .stub { min-width: 0; padding: clamp(1.2rem, 2.4vw, 2.2rem); border-right: 2px dashed #ffffff33; }
+  .stub img { width: 100%; aspect-ratio: 4.4; object-fit: cover; mix-blend-mode: screen; margin-bottom: 1.4rem; }
+  .stub output { display: block; margin-block: 0.1rem 1.4rem; font-size: clamp(1.35rem, 2.3vw, 2.1rem); font-weight: 650; line-height: 1.15; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .stub p { font-size: 0.98rem; line-height: 1.45; }
+  .qr { position: relative; display: grid; place-content: center; margin: clamp(1rem, 1.8vw, 1.6rem); padding: 6%; border-radius: 0.7rem; background: #fff; overflow: hidden; }
+  .qr svg { width: 100%; }
+  .qr b { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 0.15rem 0.7rem; border-radius: 99px; background: #fff; color: #000; font-size: 0.92rem; }
+  .beam { position: absolute; inset: 0 0 auto; height: 3px; background: #ff2d1f; box-shadow: 0 0 18px 5px #ff2d1f99; opacity: 0; }
+  .qr .ok { position: absolute; width: 46%; left: 27%; top: 50%; translate: 0 -50%; scale: 0; transition: scale 0.35s 0.75s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .ok circle { fill: #14b866; } .ok path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .read .beam { animation: tara 0.8s ease-in-out; }
+  .read .ok { scale: 1; }
+  @keyframes tara { 0% { top: 0; opacity: 1; } 95% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+  .hall { display: grid; grid-template-columns: 0.235fr 1fr 0.235fr; gap: clamp(0.8rem, 2vw, 2.2rem); align-items: end; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .hall > img { width: 100%; }
+  .hall > img:first-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78.7%, 0 100%); }
+  .stage > img { width: 100%; box-shadow: 0 0 140px #ff5a1f38; border-radius: 0.3rem; }
+  .stage div { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1vw, 1rem); margin-top: clamp(0.5rem, 1vw, 1rem); }
+  .stage div img { border-radius: 0.3rem; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 1.6vw, 1.6rem); margin-top: clamp(4rem, 8vw, 8rem); }
+  .ends a { padding: clamp(1.5rem, 3vw, 3rem); border-radius: var(--r); background: var(--card); font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; border-bottom: 5px solid var(--orange); }
+  .ends a:last-child { border-color: var(--cyan); }
+  .ends a:hover { background: #16203a; }
+  @media (max-width: 60rem) {
+    .two, .flip { grid-template-columns: 1fr; }
+    .flip > :last-child { order: -1; }
+    .hall { grid-template-columns: 1fr 1fr; justify-items: center; }
+    .stage { grid-column: 1 / -1; order: -1; }
+    .hall > img { width: 62%; }
+    .ticket { rotate: none; }
+    .open img { aspect-ratio: 3.6; }
+  }
+  @media (max-width: 30rem) { .ends { grid-template-columns: 1fr; } .ticket { --cut: 54%; } .qr { margin: 0.8rem; align-self: center; } }
+</style>

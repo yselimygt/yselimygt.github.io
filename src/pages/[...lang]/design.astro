@@ -1,0 +1,232 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cv from '../../components/Cv.astro';
+import Cross from '../../components/Cross.astro';
+import { ui, url, toLang, langPaths, works, cats, imageCount, misCount, image, picks } from '../../data/site';
+export const getStaticPaths = () => langPaths();
+const lang = toLang(Astro.params.lang);
+const t = ui[lang];
+const wall = [
+  ['webinarlar-2', 'innox-cikartma-2', 'mis-duyuru-6'], ['innoxa-sor-5', 'ozel-gunler-5', 'python101-1'], ['mis-konusmacilar-42', 'vibe-coding-1', 'innoxa-sor-9'],
+  ['anthropic-kurs-1', 'webinarlar-11', 'mis-duyuru-9'], ['ozel-gunler-1', 'oyun-egitimi-1', 'innoxa-sor-13'], ['webinarlar-23', 'ogrenci-eposta-1', 'innox-cikartma-5'],
+].map((c) => c.map(image));
+const chosen = [0, 1, 2].map((c) => picks.filter((_, k) => k % 3 === c).map(image));
+const flag = image('mis-baski-1');
+const rows = [['mis-konusmacilar-42', 'mis-duyuru-5', 'mis-duyuru-11'], ['mis-duyuru-9', 'mis-baski-3']].map((x) => x.map(image));
+const stickers = [2, 4, 5, 3, 7].map((n) => image(`innox-cikartma-${n}`));
+const data = Object.fromEntries(works.map((w) => [w.id, { t: w.title[lang], c: t.pieces(w.images.length), i: w.images.map((x) => [x.n, x.w, x.h]) }]));
+---
+<Base lang={lang} side="design" path="design/" title={t.desGo} desc={t.designLead(imageCount)} image="/works/innoxa-sor-5.webp">
+  <section class="hero">
+    <div class="wrap head"><h1>{t.desH}</h1><p class="lead">{t.desLead}</p></div>
+    <div class="wall" aria-hidden="true">{wall.map((c) => <div>{c.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" />)}</div>)}</div>
+  </section>
+
+  <section class="mis">
+    <div class="wrap">
+      <div class="mis-head">
+        <h2>{t.misTitle}</h2>
+        <div><p>{t.misText(misCount)}</p><a class="link" href={url(lang, 'project/mis-connect/')}>{t.storyFull}</a></div>
+      </div>
+      <div class="board">
+        <img src={`/works/${flag.n}.webp`} width={flag.w} height={flag.h} alt={flag.work.title[lang]} loading="lazy" />
+        <div class="rest">{rows.map((row) => <div>{row.map((p) => <img style={`--r:${p.w / p.h}`} src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="innox" id="innox">
+    <div class="wrap">
+      <h2>{t.innoxT}</h2>
+      <p>{t.innoxP}</p>
+      <div class="stickers">{stickers.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>{t.picksT}</h2>
+    <p class="lead plead">{t.picksP}</p>
+    <div class="chosen">
+      {chosen.map((c) => <div>{c.map((p) => <a href={`/works/${p.n}.webp`} data-id={p.work.id} data-img={p.n}><img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" /></a>)}</div>)}
+    </div>
+  </section>
+
+  <section class="wrap" id="galeri">
+    <details>
+    <summary class="btn">{t.openAll(imageCount)}</summary>
+    <h2>{t.galleryT}</h2>
+    <div class="filters" role="group" aria-label={t.filter}>
+      <button type="button" data-cat="" aria-pressed="true">{t.all}</button>
+      {Object.entries(cats).map(([k, v]) => <button type="button" data-cat={k} aria-pressed="false">{v[lang]}</button>)}
+    </div>
+    <ul class="masonry">
+      {works.map((w) => (
+        <li data-cat={w.cat}>
+          <a href={`/works/${w.cover.n}.webp`} data-id={w.id}>
+            <img src={`/works/${w.cover.n}.webp`} width={w.cover.w} height={w.cover.h} alt="" loading="lazy" />
+            <strong>{w.title[lang]}</strong> <span>{t.pieces(w.images.length)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    </details>
+  </section>
+  <Cv lang={lang} side="design" />
+  <Cross lang={lang} to="dev" />
+  <dialog aria-labelledby="d-title">
+    <div class="bar">
+      <p><strong id="d-title"></strong> <span class="count"></span></p>
+      <div>
+        <button type="button" class="prev" aria-label={t.prev}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" class="nxt" aria-label={t.nextImg}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        <button type="button" class="x" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+    </div>
+    <div class="film" tabindex="0" role="region" aria-labelledby="d-title"></div>
+  </dialog>
+  <script type="application/json" id="works" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+</Base>
+<script>
+  type W = { t: string; c: string; i: [string, number, number][] };
+  const data: Record<string, W> = JSON.parse(document.getElementById('works')!.textContent!);
+  const dlg = document.querySelector('dialog')!;
+  const film = dlg.querySelector<HTMLElement>('.film')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function open(id: string, from?: string) {
+    const w = Object.hasOwn(data, id) ? data[id] : undefined;
+    if (!w) return;
+    dlg.querySelector('#d-title')!.textContent = w.t;
+    dlg.querySelector('.count')!.textContent = w.c;
+    film.replaceChildren(...w.i.map(([n, width, height], k) => {
+      const im = new Image(width, height);
+      im.loading = k < 3 ? 'eager' : 'lazy';
+      im.alt = `${w.t}, ${k + 1}/${w.i.length}`;
+      im.style.setProperty('--r', String(width / height));
+      im.src = `/works/${n}.webp`;
+      return im;
+    }));
+    if (!dlg.open) dlg.showModal();
+    dest = null;
+    const at = from ? w.i.findIndex(([n]) => n === from) : 0;
+    const target = film.children[at] as HTMLElement;
+    film.scrollLeft = at > 0 ? target.offsetLeft - film.offsetLeft + target.offsetWidth / 2 - film.clientWidth / 2 : 0;
+    film.focus({ preventScroll: true });
+    history.replaceState(null, '', '#' + id);
+  }
+  // Kaydırma sürerken art arda basılırsa hedef konumdan devam eder.
+  let dest: number | null = null;
+  film.addEventListener('scrollend', () => (dest = null));
+  film.addEventListener('pointerdown', () => (dest = null));
+  film.addEventListener('wheel', () => (dest = null), { passive: true });
+  const step = (d: number) => {
+    const max = film.scrollWidth - film.clientWidth;
+    const goals = ([...film.children] as HTMLElement[]).map((x) =>
+      Math.min(max, Math.max(0, x.offsetLeft - film.offsetLeft + x.offsetWidth / 2 - film.clientWidth / 2)));
+    const pos = dest ?? film.scrollLeft;
+    const goal = d > 0 ? goals.find((g) => g > pos + 4) : goals.findLast((g) => g < pos - 4);
+    if (goal === undefined) return;
+    dest = goal;
+    film.scrollTo({ left: goal, behavior: calm ? 'auto' : 'smooth' });
+  };
+  const shut = () => { dlg.close(); history.replaceState(null, '', location.pathname); };
+  const pick = (e: Event) => {
+    const me = e as MouseEvent;
+    const a = (e.target as Element).closest<HTMLElement>('a[data-id]');
+    if (!a || me.ctrlKey || me.metaKey || me.shiftKey) return;
+    e.preventDefault();
+    open(a.dataset.id!, a.dataset.img);
+  };
+  document.querySelectorAll('.masonry, .chosen').forEach((x) => x.addEventListener('click', pick));
+  dlg.querySelector('.prev')!.addEventListener('click', () => step(-1));
+  dlg.querySelector('.nxt')!.addEventListener('click', () => step(1));
+  dlg.querySelector('.x')!.addEventListener('click', shut);
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  film.addEventListener('click', (e) => { if (e.target === film) shut(); });
+  dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname));
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.masonry li').forEach((li) => (li.hidden = !!b.dataset.cat && li.dataset.cat !== b.dataset.cat));
+  }));
+  const fromHash = () => { if (location.hash.length > 1) open(decodeURIComponent(location.hash.slice(1))); };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+</script>
+<style>
+  .hero { overflow: hidden; background: radial-gradient(50rem 32rem at 85% 60%, #ffc3a0, transparent 70%), radial-gradient(45rem 32rem at 10% 80%, #d6c8ff, transparent 70%); }
+  .head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; padding-top: clamp(3rem, 8vw, 7.5rem); }
+  .wall { display: flex; gap: clamp(0.7rem, 1.3vw, 1.4rem); width: 116vw; height: clamp(26rem, 50vw, 52rem); margin: clamp(2rem, 4vw, 4rem) 0 0 -8vw; rotate: -5deg; }
+  .wall div { flex: 1; display: grid; gap: inherit; align-content: start; margin-top: calc(var(--k, 0) * 1vw); }
+  .wall div:nth-child(1) { --k: 7; } .wall div:nth-child(2) { --k: 2; } .wall div:nth-child(3) { --k: 6; } .wall div:nth-child(4) { --k: 3; } .wall div:nth-child(5) { --k: 8; } .wall div:nth-child(6) { --k: 6; }
+  .wall img { width: 100%; border-radius: 0.6rem; box-shadow: 0 20px 45px #2a123322; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .wall div { animation: kay linear both; animation-timeline: scroll(); animation-range: 0 100vh; --d: -9vw; }
+      .wall div:nth-child(even) { --d: 5vw; }
+      @keyframes kay { to { transform: translateY(var(--d)); } }
+    }
+  }
+  .mis { position: relative; padding-block: clamp(4.5rem, 9vw, 9rem); background: #000; color: #fff; }
+  .mis-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 4rem; align-items: end; }
+  .mis-head p { max-width: 36rem; margin-bottom: 0.9rem; font-size: 1.15rem; color: #c9c6c4; }
+  /* Sütun genişlikleri görsellerin en-boy oranından gelir, böylece hiçbir afiş kırpılmaz. */
+  .board { display: grid; grid-template-columns: 0.353fr 1fr; gap: clamp(0.6rem, 1.2vw, 1.2rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+  .board div { display: flex; gap: inherit; }
+  .board .rest { flex-direction: column; }
+  .board .rest img { flex: var(--r) 1 0; min-width: 0; width: 0; height: auto; aspect-ratio: var(--r); }
+  .board > img { width: 100%; }
+  .innox { padding-block: clamp(4.5rem, 9vw, 9rem); overflow: hidden; background: linear-gradient(160deg, #ff7a26, #ff5316); color: #1c0a00; }
+  .innox h2 { font-size: clamp(2.6rem, 7.5vw, 7.5rem); }
+  .innox .wrap > p { max-width: 32rem; margin-top: 1.2rem; font-size: 1.2rem; font-weight: 500; line-height: 1.45; }
+  .stickers { display: flex; justify-content: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .stickers img { width: 23%; margin-inline: -1.4%; padding: 0.7rem; border-radius: 26%; background: #fff; box-shadow: 0 18px 40px #7a240055; transition: rotate 0.3s, translate 0.3s; }
+  .stickers img:nth-child(odd) { rotate: -7deg; } .stickers img:nth-child(even) { rotate: 6deg; translate: 0 1.8rem; }
+  .stickers img:hover { rotate: 0deg; translate: 0 -0.6rem; z-index: 1; }
+  .plead { margin-top: 1.2rem; }
+  .chosen { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.8rem, 1.6vw, 1.6rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .chosen > div { display: grid; gap: inherit; align-content: start; }
+  .chosen > div:nth-child(2) { margin-top: clamp(2rem, 6vw, 6rem); }
+  .chosen a { display: block; overflow: hidden; border-radius: 0.9rem; }
+  .chosen img { width: 100%; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .chosen a:hover img { scale: 1.03; }
+  #galeri { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  summary { display: flex; width: fit-content; margin-inline: auto; min-height: 3.6rem; padding-inline: 2rem; font-size: 1.15rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { display: none; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .filters button { min-height: 2.75rem; padding: 0.3rem 1.1rem; border: 1px solid var(--line); border-radius: 99px; background: none; font-weight: 600; }
+  .filters button:hover { border-color: var(--text); }
+  .filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on); }
+  .masonry { columns: 4 15rem; column-gap: clamp(0.9rem, 1.6vw, 1.6rem); margin-top: 2.5rem; }
+  .masonry li { break-inside: avoid; padding-bottom: 2rem; }
+  .masonry a { display: block; text-decoration: none; }
+  .masonry img { width: 100%; margin-bottom: 0.7rem; border-radius: 0.7rem; }
+  .masonry strong { display: block; line-height: 1.3; }
+  .masonry a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
+  .masonry span { color: var(--soft); }
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #14121f; color: #fff; }
+  dialog[open] { display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem var(--gut); }
+  .bar > div { display: flex; gap: 0.3rem; }
+  .bar span { color: #b7b3c6; }
+  .bar button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; background: none; }
+  .bar button:hover { background: var(--accent); color: var(--on); }
+  .bar svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; }
+  .film { flex: 1; min-height: 0; display: flex; align-items: center; gap: 1rem; overflow-x: auto; padding: 0 var(--gut) 1.5rem; overscroll-behavior: contain; }
+  .film:focus-visible { outline: none; }
+  .film :global(img) { --mh: min(100dvh - 8rem, 56rem); flex: none; width: min(100vw - 2 * var(--gut), var(--mh) * var(--r)); height: auto; }
+  .film :global(img:first-child) { margin-left: auto; } .film :global(img:last-child) { margin-right: auto; }
+  @media (max-width: 60rem) {
+    .head, .mis-head, .board { grid-template-columns: 1fr; }
+    .board > img { display: none; }
+    .wall { width: 190vw; margin-left: -40vw; height: 34rem; }
+    .chosen { grid-template-columns: 1fr 1fr; } .chosen > div:nth-child(3) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+    .stickers { flex-wrap: wrap; } .stickers img { width: 40%; margin: 0.4rem; } .stickers img:last-child { display: none; }
+  }
+  @media (max-width: 36rem) { .masonry { columns: 2; } .masonry strong { font-size: 0.98rem; } }
+</style>

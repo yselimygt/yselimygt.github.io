@@ -1,0 +1,12 @@
+---
+// Kurum logosu; dosyası yoksa adın baş harfleri. Yeni logo: public/img/firma/<ad>.webp
+interface Props { org: string; logo?: string }
+const { org, logo } = Astro.props;
+---
+{logo
+  ? <img class="org" src={`/img/firma/${logo}.webp`} width="192" height="192" alt="" loading="lazy" />
+  : <span class="org" aria-hidden="true">{org.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+<style>
+  .org { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 0.9rem; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  span.org { background: var(--card); color: var(--soft); font-weight: 600; }
+</style>

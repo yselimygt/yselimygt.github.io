@@ -1,0 +1,120 @@
+---
+import '@fontsource-variable/host-grotesk/index.css';
+import '../styles/global.css';
+import Flag from '../components/Flag.astro';
+import { ui, url, langs, contact, type Lang } from '../data/site';
+interface Props { lang: Lang; path?: string; title?: string; desc?: string; image?: string; noindex?: boolean; side?: 'dev' | 'design'; home?: boolean }
+const { lang, path = '', title, desc, image = '/ysy-logo.png', noindex, side = 'dev', home } = Astro.props;
+const t = ui[lang];
+const names = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
+const full = title ? `${title} | Yavuz Selim Yiğit` : t.title;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yavuz Selim Yiğit', url: abs('/'), jobTitle: ui.en.role, sameAs: [contact.linkedin, contact.github] };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={desc ?? t.desc} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={abs(url(lang, path))} />
+        {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(url(l, path))} />)}
+        <link rel="alternate" hreflang="x-default" href={abs(url('tr', path))} />
+      </Fragment>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={desc ?? t.desc} />
+    <meta property="og:url" content={abs(url(lang, path))} />
+    <meta property="og:image" content={abs(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={side === 'dev' ? '#060a14' : '#f1f2f6'} />
+    <link rel="icon" type="image/png" href="/ysy-logo.png" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body data-side={side}>
+    <a class="skip" href="#icerik">{t.skip}</a>
+    <header class:list={{ home }}>
+      <a class="logo" href={url(lang)} aria-label="Yavuz Selim Yiğit">ysy<i></i></a>
+      <nav class="switch" aria-label={t.sides}>
+        <a href={url(lang, 'projects/')} aria-current={!home && side === 'dev' ? 'page' : undefined}>{t.dev}</a>
+        <a href={url(lang, 'design/')} aria-current={!home && side === 'design' ? 'page' : undefined}>{t.designSide}</a>
+      </nav>
+      <div class="end">
+        <nav class="langs" aria-label={t.language}>
+          {langs.map((l) => <a href={url(l, path)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} aria-label={names[l]} title={names[l]}><Flag lang={l} /></a>)}
+        </nav>
+        <a class="talk" href="#iletisim">{t.contact}</a>
+      </div>
+    </header>
+    <main id="icerik"><slot /></main>
+    <footer id="iletisim" class="wrap">
+      <h2>{t.contactTitle}</h2>
+      <p class="mail">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <button class="btn" type="button" data-copy={contact.email} data-done={t.copied} aria-live="polite">{t.copy}</button>
+      </p>
+      <div class="cols">
+        <div><a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a><p class="soft">{t.place}</p></div>
+        <ul>{contact.others.map((m) => <li><a href={`mailto:${m}`}>{m}</a></li>)}</ul>
+        <ul>
+          <li><a href={contact.linkedin}>LinkedIn</a></li>
+          <li><a href={contact.github}>GitHub</a></li>
+          <li><a href={contact.cv[lang]} download>{t.cv}</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script>
+      const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+      const label = copy.textContent;
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(copy.dataset.copy!); copy.textContent = copy.dataset.done!; setTimeout(() => (copy.textContent = label), 2000); }
+        catch { location.href = `mailto:${copy.dataset.copy}`; }
+      });
+    </script>
+  </body>
+</html>
+<style>
+  header { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0.9rem var(--gut); pointer-events: none; view-transition-name: ust; }
+  header > * { pointer-events: auto; }
+  .logo { justify-self: start; display: inline-flex; align-items: baseline; font-size: 1.9rem; font-weight: 700; line-height: 1; letter-spacing: -0.07em; text-decoration: none; }
+  .logo i { width: 0.24em; height: 0.24em; margin-left: 0.14em; border-radius: 50%; background: var(--accent); }
+  .switch { display: flex; padding: 0.3rem; border-radius: 99px; background: color-mix(in srgb, var(--card) 82%, transparent); box-shadow: inset 0 0 0 1px var(--line); backdrop-filter: blur(16px); }
+  .switch a { padding: 0.5rem 1.35rem; border-radius: 99px; font-weight: 600; text-decoration: none; }
+  .switch a:hover { color: var(--accent); }
+  .switch a[aria-current] { background: var(--accent); color: var(--on); view-transition-name: secili; }
+  .end { justify-self: end; display: flex; align-items: center; gap: 1.2rem; }
+  .end nav { display: flex; }
+  .end a { padding: 0.55rem 0.5rem; font-weight: 500; text-decoration: none; text-underline-offset: 0.4em; }
+  .end a:hover, .end a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2.5px; }
+  .end .langs a { padding: 0.6rem 0.35rem; border-radius: 99px; opacity: 0.6; transition: opacity 0.2s; }
+  .end .langs a:hover, .end .langs a[aria-current] { opacity: 1; }
+  .langs a[aria-current] :global(svg) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .home .langs a[aria-current] :global(svg) { box-shadow: 0 0 0 2px #f1f2f6, 0 0 0 4px var(--orange); }
+  /* Ana sayfada sağ yarı aydınlık zemindedir */
+  .home { position: absolute; inset: 0 0 auto; }
+  .home .end { color: #14121f; }
+  .home .end a { text-decoration-color: var(--orange); }
+  .home .switch { background: #0e1526; color: #eef3fb; backdrop-filter: none; box-shadow: 0 0 0 1px #ffffff24; }
+  footer { padding-top: var(--gap); padding-bottom: 3.5rem; }
+  footer h2 { max-width: 13em; }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .mail > a { font-size: clamp(1.2rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; text-underline-offset: 0.25em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.8rem; border-top: 1px solid var(--line); }
+  .cols a { display: inline-block; padding-block: 0.25rem; text-decoration: none; }
+  .cols a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  @media (max-width: 48rem) {
+    header { grid-template-columns: 1fr auto; }
+    .switch { position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); translate: -50%; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px #0005; }
+    .talk, .home .switch { display: none; }
+    .home .end { color: inherit; }
+    .home .langs a[aria-current] :global(svg) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan); }
+    .end .langs a { padding-inline: 0.6rem; }
+    .home .end a { text-decoration-color: var(--cyan); }
+    footer { padding-bottom: 7rem; }
+  }
+</style>

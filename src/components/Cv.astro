@@ -1,0 +1,56 @@
+---
+// Bir tarafa ait araçlar, deneyim ve sertifikalar.
+import OrgLogo from './OrgLogo.astro';
+import { ui, tools, certs, experience, expText, period, type Lang } from '../data/site';
+interface Props { lang: Lang; side: 'dev' | 'design' }
+const { lang, side } = Astro.props;
+const t = ui[lang];
+const jobs = experience.filter((e) => e.side === side || e.side === 'both');
+---
+<section class="section wrap">
+  <h2>{t.tools}</h2>
+  <dl class="tools">
+    {tools[side].map((g) => <div><dt>{g.t[lang]}</dt><dd>{g.items.join(', ')}</dd></div>)}
+  </dl>
+</section>
+<section class="section wrap two">
+  <div>
+    <h2>{t.experience}</h2>
+    <ol>
+      {jobs.map((e) => { const x = expText(lang, e.k); return (
+        <li>
+          <OrgLogo org={e.org} logo={e.logo} />
+          <div>
+          <h3>{e.url ? <a href={e.url}>{e.org}</a> : e.org}</h3>
+          <p class="r">{x.title}</p>
+          <p class="soft">{period(lang, e.from, e.to)}</p>
+          <p class="d">{x.desc}</p>
+          </div>
+        </li>
+      ); })}
+    </ol>
+  </div>
+  <div>
+    <h2>{t.certs}</h2>
+    <ul>{certs[side].map(([n, o]) => <li class="c"><h3>{n}</h3><p class="soft">{o}</p></li>)}</ul>
+  </div>
+</section>
+<style>
+  .tools { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .tools div { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 0.3rem 2rem; align-items: baseline; padding-block: clamp(1rem, 1.8vw, 1.6rem); border-top: 1px solid var(--line); }
+  dt { color: var(--soft); }
+  dd { font-size: clamp(1.35rem, 2.7vw, 2.4rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+  .two { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4rem clamp(3rem, 8vw, 9rem); align-items: start; }
+  .two h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); }
+  ol, ul { margin-top: 2rem; }
+  ol li { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  ol h3 { font-size: 1.35rem; }
+  .r { font-weight: 500; }
+  .d { max-width: 42rem; margin-top: 0.6rem; }
+  .c p { text-align: right; }
+  .c { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; border-top: 1px solid var(--line); }
+  li a { text-decoration: none; transition: color 0.2s; }
+  li a:hover { color: var(--accent); }
+  @media (max-width: 60rem) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 36rem) { .tools div { grid-template-columns: 1fr; } }
+</style>

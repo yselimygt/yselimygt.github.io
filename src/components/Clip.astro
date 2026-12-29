@@ -1,0 +1,23 @@
+---
+// Kısa, sessiz ürün videosu: ekrana girince bir kez oynar, üstüne gelince baştan başlar.
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<video data-clip src={`/video/${name}.mp4`} poster={`/video/${name}.webp`} width="1120" height="700" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<script>
+  const saver = (navigator as any).connection?.saveData;
+  if (!saver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      (e.target as HTMLVideoElement).play().catch(() => {});
+    }), { threshold: 0.6 });
+    document.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((v) => {
+      seen.observe(v);
+      const again = () => { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } };
+      const area = v.closest('a') ?? v.parentElement!;
+      area.addEventListener('pointerenter', again);
+      if (area.tagName !== 'A') area.addEventListener('click', again);
+    });
+  }
+</script>

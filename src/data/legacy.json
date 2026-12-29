@@ -1,0 +1,272 @@
+{
+  "tr": {
+    "exp": {
+      "exp3_title": "AR-GE ve Teknoloji Direktörü",
+      "exp3_desc": "Teknoloji departmanının yönetimini üstlendim. Yeni projelerin AR-GE süreçlerini yönetiyor ve mühendislik ekibine liderlik ediyorum.",
+      "exp4_title": "Sosyal Medya İçerik Oluşturucu",
+      "exp4_desc": "InnoMIS Community topluluğunda sosyal medya ve grafik tasarım çalışmalarını üstleniyorum. Etkinliklerin duyurularını, görsel tasarımlarını ve içerik paylaşımlarını hazırlayarak topluluğun daha geniş kitlelere ulaşmasına katkı sağlıyorum. Bu süreçte hem tasarım becerilerimi geliştiriyor hem de dijital iletişim deneyimi kazanıyorum.",
+      "exp5_title": "Founder",
+      "exp5_desc": "Kendi yazılım ajansımı kurdum. Çeşitli müşteriler için web ve mobil uygulamalar geliştiriyor, kapsamlı uçtan uca yazılım çözümleri sunuyoruz.",
+      "exp6_title": "Yazılım - UI/UX Geliştiricisi",
+      "exp6_desc": "Robotik sistemlerin arayüzlerini ve kullanıcı deneyimini (UI/UX) tasarlayıp geliştirdim. Karmaşık sistemleri son kullanıcı için kolaylaştırıcı arayüzlere dönüştürdüm."
+    },
+    "projects": {
+      "depo-stok": {
+        "title": "Depo Yönetim ve Raf Stok Takip Sistemi",
+        "date": "Nis 2026 – May 2026",
+        "role": "InnoMIS Community ile ilişkili",
+        "description": "Gelişmiş yetkilendirme mimarisine sahip, mobil uyumlu ve web tabanlı bir depo/raf stok yönetim sistemini ekip olarak hayata geçirdik. Bu proje ile karmaşık depo hiyerarşilerini (Bina → Depo → Dolap → Raf) dijitalleştirerek stok takibini baştan uca optimize etmeyi hedefledik.\n\n**Temel Özellikler ve Modüller:**\n\n🚪 **Altyapı & Güvenlik:**\n- Role-Based Access Control (RBAC) ile gelişmiş yetkilendirme (Admin, Editor, Viewer).\n- Kullanıcıların sadece yetkili olduğu binalara erişim sağlayabilmesi.\n- Tüm veri değişiklikleri için detaylı işlem loglama altyapısı (Kim, ne zaman, neyi değiştirdi).\n\n📦 **Stok ve Envanter Yönetimi:**\n- Tüm depolar arası tek sorguda hızlı ürün arama yeteneği.\n- Dolaplar arası dinamik slot transferi sistemi.\n- Minimum stok miktarı uyarı sistemi ve geçmişe dönük stok hareketleri takibi.\n- Hızlı raf düzenleme için merkezi ürün kataloğu ve otomatik tamamlama.\n- Excel/CSV formatlarında veri import/export özelliği.\n\n📊 **Raporlama & İş Zekası:**\n- Genel istatistikleri sunan yönetim paneli (Dashboard).\n- Depo doluluk ve ürün bazlı lokasyon raporları.\n- Son 30 günlük hareketlilik analizleri.\n\n📱 **Kullanıcı Deneyimi (UX):**\n- Mobil öncelikli (Mobile-first) tasarım anlayışı.\n- Akıllı telefon kamerasıyla QR kod okutularak doğrudan ilgili rafın düzenleme ekranına erişim kolaylığı.",
+        "technologies": [
+          "Web Geliştirme",
+          "HTML5",
+          "+7 yetenek"
+        ]
+      },
+      "mis-connect-web": {
+        "title": "MIS CONNECT'26 — Etkinlik Yönetim Platformu",
+        "date": "Nis 2026 – Nis 2026",
+        "role": "InnoMIS Community ile ilişkili",
+        "description": "MIS CONNECT'26 Technology & Career Summit için kayıt sürecinden kapı girişine, sertifika üretimine kadar tüm etkinlik operasyonunu tek bir sistem altında toplayan full-stack web platformu. Sıfırdan tasarlandı, sıfırdan geliştirildi.\n\n**- Public Site (Frontend)**\n8 konuşmacı, 16 program akışı öğesi ve 14+ sponsor logosunu dinamik olarak yöneten içerik tabanlı mimari. Statik sayfa değil — tüm içerik admin panelinden gerçek zamanlı güncelleniyor.\nCanlı geri sayım, sürpriz konuşmacı özelliği, destekçi topluluğu başvuru formu ve kayıt formu.\n\n**- Admin Panel (Backend)**\nOrganizasyon ekibinin tek arayüzden tüm etkinliği yönettiği tam yetkili yönetim sistemi.\nGerçek zamanlı kayıt listesi, Excel export ile anlık veri indirme, dashboard.\n\n**- QR Tabanlı Kapı Kontrolü**\nHer katılımcıya özgü bilet kodu üretimi, etkinlik girişinde QR tarama ile anlık doğrulama.\n\n**- Görsel Sertifika Sistemi**\nDrag & drop sertifika tasarımcısı, benzersiz sertifika ID üretimi, toplu sertifika dağıtımı.\n\n**- İçerik Yönetimi & Sistem**\nKonuşmacı, sponsor, program akışı yönetimi, toplu duyuru & e-posta gönderimi.",
+        "technologies": [
+          "MySQL",
+          "PHP",
+          "+3 yetenek"
+        ]
+      },
+      "mis-connect-design": {
+        "title": "MIS CONNECT'26 — Marka Kimliği & Tasarım",
+        "date": "Eyl 2025 – Nis 2026",
+        "role": "InnoMIS Community ile ilişkili",
+        "description": "MIS CONNECT'26 Technology & Career Summit için etkinliğin görsel dilini sıfırdan oluşturdum. Logo paketinden fiziksel bayraklara, konuşmacı kartlarından sponsor duyurularına kadar tüm görsel kimlik tek bir tutarlı sistem altında üretildi.\n\n**- Marka Kimliği**\nÇok formatlı logo paketi, 4 farklı oran için arkaplan sistemi, tipografi ve renk paleti.\n\n**- Sosyal Medya İçerik Üretimi**\nHer içerik 3 ayrı formatta üretildi (post, kare, story).\nToplu konuşmacı afiş serisi, bireysel kartlar, sponsor duyuruları, program akışı, profil ve kapak paketleri.\n\n**- Baskı & Fiziksel Materyal**\nKırlangıç bayrak tasarımı, Rollup banner, katılım sertifikası tasarımı.\n\nÜretilen toplam varyant: 60+\nAraçlar: Figma / Canva / Illustrator",
+        "technologies": [
+          "Marka Kimliği Tasarımı",
+          "Figma",
+          "+4 yetenek"
+        ]
+      },
+      "soul-of-mask": {
+        "title": "SOUL OF THE MASK",
+        "date": "Şub 2026 – Şub 2026",
+        "role": "InnoMIS Community ile ilişkili",
+        "description": "Global Game Jam InnoPark 2026 — 2.'lik\n\nSoul of the Mask, Global Game Jam 2026'nın \"Mask\" teması kapsamında geliştirilen, karanlık atmosferli bir aksiyon oyunu prototipidir. Oyuncu, tekinsiz bir Ortaçağ kalesinde sıkışıp kalmış ama ruhunu teslim etmemiş bir gölge şövalyesi olan Paladin'i kontrol eder.\n\nOyunun merkezinde yer alan Maske Ruhu sistemi, kalenin farklı kanatlarını yöneten 3 yozlaşmış Lord'un ruhlarının maskede toplanması üzerine kuruludur. Her ruh, karaktere yeni yetenekler kazandırırken oynanışın evrim geçirmesini sağlar.\n\nProje, kısıtlı sürede ekip olarak üretme, problem çözme ve oynanabilir bir prototip ortaya koyma odağıyla geliştirilmiştir.",
+        "technologies": [
+          "Proje Planlama",
+          "C#",
+          "+3 yetenek"
+        ]
+      },
+      "vipodeck": {
+        "title": "VipoDeck",
+        "date": "Ağu 2025 – Şub 2026",
+        "role": "Bağımsız Proje",
+        "description": "VipoDeck — Windows'ta sık kullandığınız uygulama, web sitesi ve kısayollara tek tıkla erişmenizi sağlayan minimal ve özelleştirilebilir bir masaüstü paneli.\n\nBasit bir JSON dosyası ile tamamen kişisel ihtiyaçlarınıza göre yapılandırılabilir. Ayrıca eski küçük mobil dokunmatik cihazınızı ikinci ekran veya kontrol paneli olarak kullanma fırsatı sunar.\n\nAmacı: Stream Deck deneyimini masaüstüne taşımak ve kullanıcıya kendi \"super app\"ini oluşturma özgürlüğü vermek.",
+        "technologies": [
+          "Arayüz Kurma",
+          "Python",
+          "+1 yetenek"
+        ]
+      },
+      "teknofest-iha": {
+        "title": "TEKNOFEST 2025 Şavaşan İHA Projesi",
+        "date": "May 2025 – Ağu 2025",
+        "role": "Gökturan Robotik ile ilişkili",
+        "description": "TEKNOFEST 2025 Şavaşan İHA kategorisinde otonom uçuş, hedef tespiti ve takip sistemleri için geliştirilen arayüz ve yer istasyonu kontrol projesi.",
+        "technologies": [
+          "Arayüz Kurma",
+          "Uygulama Geliştirme"
+        ]
+      },
+      "teknofest-ida": {
+        "title": "TEKNOFEST 2025 İnsansız Deniz Aracı Projesi",
+        "date": "Şub 2025 – Haz 2025",
+        "role": "Gökturan Robotik ile ilişkili",
+        "description": "TEKNOFEST 2025 İnsansız Deniz Aracı kategorisinde aracın otonom seyri, sensör verilerinin anlık izlenmesi ve görev kontrolü için geliştirilen yer istasyonu arayüzü ve haberleşme sistemi.",
+        "technologies": [
+          "Arayüz Kurma",
+          "Mühendislik",
+          "+2 yetenek"
+        ]
+      }
+    }
+  },
+  "en": {
+    "exp": {
+      "exp3_title": "R&D and Technology Director",
+      "exp3_desc": "Took charge of the technology department's management. Managing R&D processes for new projects and leading the engineering team.",
+      "exp4_title": "Social Media Content Creator",
+      "exp4_desc": "Undertaking social media and graphic design tasks at the InnoMIS Community. Contributing to the community's reach by preparing event announcements, visual designs, and content sharing.",
+      "exp5_title": "Founder",
+      "exp5_desc": "Founded my own software agency. Developing web and mobile applications for various clients, offering comprehensive end-to-end software solutions.",
+      "exp6_title": "Software - UI/UX Developer",
+      "exp6_desc": "Designed and developed user interfaces and experiences (UI/UX) for robotic systems. Transformed complex systems into user-friendly interfaces."
+    },
+    "projects": {
+      "depo-stok": {
+        "title": "Warehouse Management and Shelf Inventory Tracking System",
+        "date": "Apr 2026 – May 2026",
+        "role": "Associated with InnoMIS",
+        "description": "As a team, we implemented a mobile-compatible and web-based warehouse/shelf inventory management system with advanced authorization architecture. With this project, we aimed to digitize complex warehouse hierarchies (Building → Warehouse → Cabinet → Shelf) and optimize inventory tracking end-to-end.\n\n**Key Features and Modules:**\n\n🚪 **Infrastructure & Security:**\n- Advanced authorization with Role-Based Access Control (RBAC) (Admin, Editor, Viewer).\n- Users can only access buildings they are authorized for.\n- Detailed transaction logging infrastructure for all data changes (Who, when, what was changed).\n\n📦 **Stock and Inventory Management:**\n- Fast product search capability across all warehouses in a single query.\n- Dynamic slot transfer system between cabinets.\n- Minimum stock amount warning system and retrospective stock movement tracking.\n- Central product catalog and auto-complete for fast shelf organization.\n- Data import/export feature in Excel/CSV formats.\n\n📊 **Reporting & Business Intelligence:**\n- Management panel (Dashboard) presenting general statistics.\n- Warehouse occupancy and product-based location reports.\n- Last 30 days activity analysis.\n\n📱 **User Experience (UX):**\n- Mobile-first design approach.\n- Easy access to the editing screen of the relevant shelf by scanning the QR code with a smartphone camera.",
+        "technologies": [
+          "Web Development",
+          "HTML5",
+          "+7 skills"
+        ]
+      },
+      "mis-connect-web": {
+        "title": "MIS CONNECT'26 — Event Management Platform",
+        "date": "Apr 2026 – Apr 2026",
+        "role": "Associated with InnoMIS",
+        "description": "A full-stack web platform that gathers the entire event operation from registration to door entry and certificate generation for the MIS CONNECT'26 Technology & Career Summit under a single system. Designed and developed from scratch.\n\n**- Public Site (Frontend)**\nContent-based architecture that dynamically manages 8 speakers, 16 program flow items, and 14+ sponsor logos. Not a static page — all content is updated in real-time from the admin panel.\nLive countdown, surprise speaker feature, supporter community application form, and registration form.\n\n**- Admin Panel (Backend)**\nA fully authorized management system where the organization team manages the entire event from a single interface.\nReal-time registration list, instant data download with Excel export, dashboard.\n\n**- QR Based Door Control**\nGeneration of unique ticket codes for each participant, instant verification with QR scanning at the event entrance.\n\n**- Visual Certificate System**\nDrag & drop certificate designer, unique certificate ID generation, mass certificate distribution.\n\n**- Content Management & System**\nSpeaker, sponsor, program flow management, mass announcement & email sending.",
+        "technologies": [
+          "MySQL",
+          "PHP",
+          "+3 skills"
+        ]
+      },
+      "mis-connect-design": {
+        "title": "MIS CONNECT'26 — Brand Identity & Design",
+        "date": "Sep 2025 – Apr 2026",
+        "role": "Associated with InnoMIS",
+        "description": "I created the visual language of the event from scratch for the MIS CONNECT'26 Technology & Career Summit. From the logo package to physical flags, speaker cards to sponsor announcements, the entire visual identity was produced under a single coherent system.\n\n**- Brand Identity**\nMulti-format logo package, background system for 4 different ratios, typography, and color palette.\n\n**- Social Media Content Production**\nEach content was produced in 3 different formats (post, square, story).\nMass speaker poster series, individual cards, sponsor announcements, program flow, profile, and cover packages.\n\n**- Print & Physical Material**\nSwallowtail flag design, Rollup banner, participation certificate design.\n\nTotal variants produced: 60+\nTools: Figma / Canva / Illustrator",
+        "technologies": [
+          "Brand Identity Design",
+          "Figma",
+          "+4 skills"
+        ]
+      },
+      "soul-of-mask": {
+        "title": "SOUL OF THE MASK",
+        "date": "Feb 2026 – Feb 2026",
+        "role": "Associated with InnoMIS",
+        "description": "Global Game Jam InnoPark 2026 — 2nd Place\n\nSoul of the Mask is a dark-atmospheric action game prototype developed under the \"Mask\" theme of Global Game Jam 2026. The player controls Paladin, a shadow knight who is trapped in a creepy Medieval castle but hasn't surrendered his soul.\n\nThe Mask Soul system, which is at the center of the game, is based on gathering the souls of 3 corrupted Lords who rule different wings of the castle into the mask. Each soul grants the character new abilities and allows the gameplay to evolve.\n\nThe project was developed with a focus on producing as a team, problem-solving, and presenting a playable prototype in a limited time.",
+        "technologies": [
+          "Project Planning",
+          "C#",
+          "+3 skills"
+        ]
+      },
+      "vipodeck": {
+        "title": "VipoDeck",
+        "date": "Aug 2025 – Feb 2026",
+        "role": "Independent Project",
+        "description": "VipoDeck — A minimal and customizable desktop panel that allows you to access your frequently used applications, websites, and shortcuts on Windows with a single click.\n\nIt can be configured entirely according to your personal needs with a simple JSON file. It also offers the opportunity to use your old small mobile touch device as a second screen or control panel.\n\nIts purpose: To bring the Stream Deck experience to the desktop and give the user the freedom to create their own \"super app\".",
+        "technologies": [
+          "Interface Building",
+          "Python",
+          "+1 skill"
+        ]
+      },
+      "teknofest-iha": {
+        "title": "TEKNOFEST 2025 Fighting UAV Project",
+        "date": "May 2025 – Aug 2025",
+        "role": "Associated with Gökturan Robotics",
+        "description": "Interface and ground station control project developed for autonomous flight, target detection, and tracking systems in the TEKNOFEST 2025 Fighting UAV category.",
+        "technologies": [
+          "Interface Building",
+          "Application Dev"
+        ]
+      },
+      "teknofest-ida": {
+        "title": "TEKNOFEST 2025 Unmanned Surface Vehicle Project",
+        "date": "Feb 2025 – Jun 2025",
+        "role": "Associated with Gökturan Robotics",
+        "description": "Ground station interface and communication system developed for autonomous navigation of the vehicle, instant monitoring of sensor data, and mission control in the TEKNOFEST 2025 Unmanned Surface Vehicle category.",
+        "technologies": [
+          "Interface Building",
+          "Engineering",
+          "+2 skills"
+        ]
+      }
+    }
+  },
+  "de": {
+    "exp": {
+      "exp3_title": "F&E- und Technologiedirektor",
+      "exp3_desc": "Übernahm das Management der Technologieabteilung. Leitung der F&E-Prozesse für neue Projekte und Führung des Ingenieurteams.",
+      "exp4_title": "Social-Media-Content-Ersteller",
+      "exp4_desc": "Übernahme von Social-Media- und Grafikdesign-Aufgaben in der InnoMIS Community. Beitrag zur Reichweite der Community durch die Vorbereitung von Veranstaltungskündigungen, visuellen Designs und Content-Sharing.",
+      "exp5_title": "Gründer",
+      "exp5_desc": "Gründete meine eigene Software-Agentur. Entwicklung von Web- und mobilen Apps für verschiedene Kunden und Angebot umfassender End-to-End-Softwarelösungen.",
+      "exp6_title": "Software - UI/UX Entwickler",
+      "exp6_desc": "Entwarf und entwickelte Benutzeroberflächen und Erlebnisse (UI/UX) für Robotiksysteme. Verwandelte komplexe Systeme in benutzerfreundliche Oberflächen."
+    },
+    "projects": {
+      "depo-stok": {
+        "title": "Lagerverwaltungs- und Regalbestandsverfolgungssystem",
+        "date": "Apr 2026 – Mai 2026",
+        "role": "Verbunden mit InnoMIS",
+        "description": "Als Team haben wir ein mobilkompatibles und webbasiertes Lager-/Regalbestandsverwaltungssystem mit erweiterter Autorisierungsarchitektur implementiert. Mit diesem Projekt wollten wir komplexe Lagerhierarchien (Gebäude → Lager → Schrank → Regal) digitalisieren und die Bestandsverfolgung durchgängig optimieren.\n\n**Hauptmerkmale und Module:**\n\n🚪 **Infrastruktur & Sicherheit:**\n- Erweiterte Autorisierung mit rollenbasierter Zugriffskontrolle (RBAC) (Admin, Editor, Viewer).\n- Benutzer können nur auf Gebäude zugreifen, für die sie autorisiert sind.\n- Detaillierte Transaktionsprotokollierungsinfrastruktur für alle Datenänderungen (Wer, wann, was geändert wurde).\n\n📦 **Lager- und Bestandsverwaltung:**\n- Schnelle Produktsuchfunktion über alle Lager hinweg in einer einzigen Abfrage.\n- Dynamisches Slot-Transfersystem zwischen Schränken.\n- Warnsystem für Mindestbestand und rückwirkende Verfolgung von Lagerbewegungen.\n- Zentraler Produktkatalog und automatische Vervollständigung für schnelle Regalorganisation.\n- Datenimport/-export-Funktion in Excel-/CSV-Formaten.",
+        "technologies": [
+          "Webentwicklung",
+          "HTML5",
+          "+7 fähigkeiten"
+        ]
+      },
+      "mis-connect-web": {
+        "title": "MIS CONNECT'26 — Event-Management-Plattform",
+        "date": "Apr 2026 – Apr 2026",
+        "role": "Verbunden mit InnoMIS",
+        "description": "Eine Full-Stack-Webplattform, die den gesamten Veranstaltungsablauf von der Registrierung bis zum Einlass und der Zertifikatserstellung für den MIS CONNECT'26 Technology & Career Summit in einem einzigen System zusammenfasst. Von Grund auf neu entworfen und entwickelt.\n\n**- Public Site (Frontend)**\nInhaltsbasierte Architektur, die 8 Sprecher, 16 Programmablaufelemente und 14+ Sponsorenlogos dynamisch verwaltet. Keine statische Seite — alle Inhalte werden in Echtzeit über das Admin-Panel aktualisiert.\nLive-Countdown, Überraschungssprecher-Funktion, Bewerbungsformular für die Unterstützer-Community und Registrierungsformular.\n\n**- Admin Panel (Backend)**\nEin vollständig autorisiertes Managementsystem, in dem das Organisationsteam die gesamte Veranstaltung über eine einzige Schnittstelle verwaltet.\nEchtzeit-Registrierungsliste, sofortiger Daten-Download mit Excel-Export, Dashboard.\n\n**- QR-basierte Türkontrolle**\nGenerierung einzigartiger Ticketcodes für jeden Teilnehmer, sofortige Verifizierung mit QR-Scan am Veranstaltungseingang.",
+        "technologies": [
+          "MySQL",
+          "PHP",
+          "+3 fähigkeiten"
+        ]
+      },
+      "mis-connect-design": {
+        "title": "MIS CONNECT'26 — Markenidentität & Design",
+        "date": "Sep 2025 – Apr 2026",
+        "role": "Verbunden mit InnoMIS",
+        "description": "Ich habe die visuelle Sprache der Veranstaltung für den MIS CONNECT'26 Technology & Career Summit von Grund auf neu gestaltet. Vom Logo-Paket bis zu physischen Flaggen, von Sprecherkarten bis zu Sponsorenankündigungen wurde die gesamte visuelle Identität unter einem einzigen kohärenten System produziert.\n\n**- Markenidentität**\nMultiformat-Logo-Paket, Hintergrundsystem für 4 verschiedene Verhältnisse, Typografie und Farbpalette.\n\n**- Produktion von Social-Media-Inhalten**\nJeder Inhalt wurde in 3 verschiedenen Formaten produziert (Post, Square, Story).\nMassen-Sprecher-Poster-Serien, individuelle Karten, Sponsorenankündigungen, Programmablauf, Profil- und Cover-Pakete.\n\n**- Druck & Physisches Material**\nSchwalbenschwanz-Flaggen-Design, Rollup-Banner, Teilnahmezertifikat-Design.\n\nInsgesamt produzierte Varianten: 60+\nTools: Figma / Canva / Illustrator",
+        "technologies": [
+          "Markenidentität",
+          "Figma",
+          "+4 fähigkeiten"
+        ]
+      },
+      "soul-of-mask": {
+        "title": "SOUL OF THE MASK",
+        "date": "Feb 2026 – Feb 2026",
+        "role": "Verbunden mit InnoMIS",
+        "description": "Global Game Jam InnoPark 2026 — 2. Platz\n\nSoul of the Mask ist ein düster-atmosphärischer Actionspiel-Prototyp, der unter dem Thema \"Mask\" des Global Game Jam 2026 entwickelt wurde. Der Spieler steuert Paladin, einen Schattenritter, der in einer gruseligen mittelalterlichen Burg gefangen ist, aber seine Seele nicht aufgegeben hat.\n\nDas Masken-Seelen-System, das im Zentrum des Spiels steht, basiert darauf, die Seelen von 3 korrumpierten Lords, die verschiedene Flügel der Burg beherrschen, in der Maske zu sammeln. Jede Seele verleiht dem Charakter neue Fähigkeiten und lässt das Gameplay sich entwickeln.",
+        "technologies": [
+          "Projektplanung",
+          "C#",
+          "+3 fähigkeiten"
+        ]
+      },
+      "vipodeck": {
+        "title": "VipoDeck",
+        "date": "Aug 2025 – Feb 2026",
+        "role": "Unabhängiges Projekt",
+        "description": "VipoDeck — Ein minimales und anpassbares Desktop-Panel, mit dem Sie mit einem einzigen Klick auf Ihre häufig verwendeten Anwendungen, Websites und Verknüpfungen unter Windows zugreifen können.\n\nEs kann mit einer einfachen JSON-Datei vollständig nach Ihren persönlichen Bedürfnissen konfiguriert werden. Es bietet auch die Möglichkeit, Ihr altes kleines mobiles Touch-Gerät als zweiten Bildschirm oder Bedienfeld zu verwenden.",
+        "technologies": [
+          "Schnittstellenbau",
+          "Python",
+          "+1 fähigkeit"
+        ]
+      },
+      "teknofest-iha": {
+        "title": "TEKNOFEST 2025 Kampf-UAV Projekt",
+        "date": "Mai 2025 – Aug 2025",
+        "role": "Verbunden mit Gökturan Robotik",
+        "description": "Schnittstellen- und Bodenstationssteuerungsprojekt entwickelt für autonomen Flug, Zielerkennung und Verfolgungssysteme in der Kategorie TEKNOFEST 2025 Kampf-UAV.",
+        "technologies": [
+          "Schnittstellenbau",
+          "Anwendungsentw."
+        ]
+      },
+      "teknofest-ida": {
+        "title": "TEKNOFEST 2025 Unbemanntes Oberflächenfahrzeug",
+        "date": "Feb 2025 – Jun 2025",
+        "role": "Verbunden mit Gökturan Robotik",
+        "description": "Bodenstationsschnittstelle und Kommunikationssystem entwickelt für autonome Navigation des Fahrzeugs, sofortige Überwachung von Sensordaten und Missionssteuerung in der Kategorie TEKNOFEST 2025 Unbemanntes Oberflächenfahrzeug.",
+        "technologies": [
+          "Schnittstellenbau",
+          "Ingenieurwesen",
+          "+2 fähigkeiten"
+        ]
+      }
+    }
+  }
+}

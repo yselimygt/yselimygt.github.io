@@ -1,0 +1,41 @@
+:root {
+  --gut: clamp(1.15rem, 4vw, 4.5rem);
+  --gap: clamp(5rem, 11vw, 10rem);
+  --r: clamp(1rem, 1.8vw, 1.75rem);
+  --cyan: #1fe0f2;
+  --orange: #ff6a1f;
+}
+/* Yazılımcı tarafı: gece mavisi. Tasarımcı tarafı: aydınlık. */
+[data-side='dev'] { --bg: #060a14; --card: #0e1526; --text: #eef3fb; --soft: #9aa8bf; --line: #1e2940; --accent: var(--cyan); --on: #04121a; color-scheme: dark; }
+[data-side='design'] { --bg: #f1f2f6; --card: #ffffff; --text: #14121f; --soft: #5d5a6b; --line: #d8dae3; --accent: var(--orange); --on: #1c0a00; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 'Host Grotesk Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+[data-side] { background-color: var(--bg); color: var(--text); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+h1, h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 8.2vw, 8rem); }
+h2 { font-size: clamp(2.2rem, 5vw, 4.6rem); }
+h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.wrap { max-width: 104rem; margin-inline: auto; padding-inline: var(--gut); }
+.section { padding-top: var(--gap); }
+.lead { max-width: 36rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+.soft { color: var(--soft); }
+.btn { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0.6rem 1.5rem; border-radius: 99px; background: var(--accent); color: var(--on); border: 0; font-weight: 600; text-decoration: none; transition: filter 0.2s; }
+.btn:hover { filter: brightness(1.12); }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.ghost:hover { filter: none; box-shadow: inset 0 0 0 1.5px var(--text); }
+.link { font-weight: 600; text-underline-offset: 0.3em; text-decoration-thickness: 1.5px; text-decoration-color: var(--accent); }
+.link:hover { text-decoration-thickness: 3px; }
+.skip { position: fixed; left: -999rem; z-index: 50; padding: 0.8rem 1.2rem; background: #fff; color: #000; }
+.skip:focus { left: 1rem; top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
