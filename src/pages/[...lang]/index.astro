@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import OrgLogo from '../../components/OrgLogo.astro';
+import MtkbLogo from '../../components/MtkbLogo.astro';
 import Clip from '../../components/Clip.astro';
 import { ui, url, toLang, langPaths, contact, image, experience, expText, education, ongoingWord, period, projects } from '../../data/site';
 export const getStaticPaths = () => langPaths();
@@ -51,6 +52,7 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
       <a class="p-inx" href={`${url(lang, 'design/')}#innox`}><div class="t"><h3>Innox</h3><p>{t.innoxP}</p></div><div class="stk">{innox.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" />)}</div></a>
       <a class="p-pic" href={url(lang, 'project/soul-of-mask/')}><img src="/foto/oyun-heykel.webp" width="800" height="440" alt="" loading="lazy" /><div class="t"><h3>Soul of the Mask</h3><p>{soul.kind[lang]}</p></div></a>
       <a class="p-pic" href={url(lang, 'project/vipodeck/')}><img src="/foto/vipodeck.webp" width="1600" height="1067" alt="" loading="lazy" /><small>{t.renderTag}</small><div class="t"><h3>VipoDeck</h3><p>{deck.kind[lang]}</p></div></a>
+      <a class="p-mtkb" href={url(lang, 'project/mtkb/')}><div class="t"><h3>{t.mtkb.tile}</h3><span class="btn">{t.mtkb.see}</span></div><MtkbLogo label="Milli Teknoloji Kulüpler Birliği" /></a>
     </div>
   </section>
 
@@ -61,7 +63,7 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
       <p class="lead">{t.aboutText}</p>
       <ul class="edu">
         {education.map((e) => <li><h3>{e.t[lang]}</h3><p class="soft">{e.school}, {e.from} – {ongoingWord[lang]}</p></li>)}
-        <li><h3>{t.groups}</h3><p class="soft">InnoMIS Community</p></li>
+        <li><h3>{t.groups}</h3><p class="soft">InnoMIS Community<br />{t.mtkb.member}</p></li>
         <li><h3>{t.english}</h3><p class="soft">B1</p></li>
       </ul>
       <p class="cta"><a class="btn" href={contact.cv[lang]} download>{t.cv}</a><a class="btn ghost" href={contact.linkedin}>LinkedIn</a></p>
@@ -169,6 +171,9 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
   .stk img { width: 44%; margin-inline: -3.5%; padding: 0.5rem; border-radius: 26%; background: #fff; box-shadow: 0 18px 40px #7a240055; transition: rotate 0.35s, translate 0.35s; }
   .stk img:nth-child(1) { rotate: -9deg; } .stk img:nth-child(2) { translate: 0 1.6rem; rotate: 5deg; } .stk img:nth-child(3) { rotate: 11deg; }
   .p-inx:hover .stk img:nth-child(odd) { rotate: 0deg; translate: 0 -0.8rem; }
+  .p-mtkb { grid-column: 1 / -1; align-items: center; justify-content: space-between; background: #df1f26 !important; color: #fff; }
+  .p-mtkb h3 { max-width: 17em; } .p-mtkb .btn { margin-top: 1.4rem; background: #fff; color: #a30f16; }
+  .p-mtkb > :global(svg) { flex: none; width: clamp(14rem, 27vw, 28rem); margin: clamp(1.8rem, 3.4vw, 3.4rem) clamp(1.8rem, 4.5vw, 5rem); }
   .p-pic { grid-column: span 6; min-height: clamp(19rem, 30vw, 30rem); align-items: flex-end; }
   .p-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .p-pic small { position: absolute; top: 1.1rem; right: 1.1rem; z-index: 1; padding: 0.15rem 0.75rem; border-radius: 99px; background: #060a14cc; font-size: 0.88rem; }
@@ -215,6 +220,7 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
 
   @media (max-width: 60rem) {
     .picks > a { grid-column: 1 / -1; }
+    .p-mtkb { flex-direction: column-reverse; align-items: flex-start !important; } .p-mtkb > :global(svg) { margin: 1.8rem 1.4rem 0; }
     .p-mis { align-items: flex-start; min-height: 37rem; } .p-mis .t { max-width: none; }
     .fan img { width: 42%; top: auto; bottom: -7%; right: 29%; }
     .split { height: auto; min-height: 0; }

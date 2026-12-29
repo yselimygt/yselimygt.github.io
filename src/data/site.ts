@@ -452,6 +452,13 @@ export const certs: Record<'dev' | 'design', [string, string][]> = {
 
 /* ---------- Arayüz metinleri ---------- */
 const tr = {
+  mtkb: {
+    title: 'Milli Teknoloji Kulüpler Birliği', h: 'InnoMIS artık Milli Teknoloji Kulüpler Birliği’nde', tile: 'InnoMIS, TÜBİTAK’ın kulüpler birliğine kabul edildi.', member: 'MTKB’nin akredite üyesi', see: 'Üyeliği incele',
+    lead: 'Yönetim kurulunda yer aldığım topluluk, TÜBİTAK’ın yürüttüğü birliğe akredite üye olarak kabul edildi.',
+    whatT: 'Üyelik ne sağlıyor?', whatP: 'MTKB, üniversitelerin teknoloji ve girişimcilik kulüplerini buluşturuyor. Başvuruları TÜBİTAK değerlendiriyor, uygun bulduğu kulüpleri kabul ediyor.', source: 'TÜBİTAK’ta MTKB',
+    gains: [['Kulüpler arası ağ', 'Başka üniversitelerin kulüpleriyle ortak proje geliştirme ve iş birliği.'], ['TÜBİTAK etkinliklerinde görev', 'Bilim ve teknoloji organizasyonlarında rol alma fırsatı.'], ['Eğitim ve mentorluk', 'Bütün üye kulüplere açık seminerler, atölyeler ve akran eğitimleri.'], ['Desteğe başvuru hakkı', 'Ölçütleri sağlayan kulüpler Kulüp Geliştirme Desteği’ne başvurabiliyor.']],
+    newsT: 'Haberi Innox verdi', newsP: 'Kabul duyurusunu hikâye, gönderi ve kare boyutlarında tasarladım.',
+  },
   picksT: 'Seçtiklerim', picksP: 'Yüzlerce iş arasından en sevdiklerim.', openAll: (n: number) => `Bütün işleri aç (${n} görsel)`,
   selected: 'Seçili işler', made: 'Donanım ve oyun', renderTag: '3B çizim', render: '3B çizim, gerçek fotoğraf değil', renderUi: '3B çizim. Ekrandaki arayüz gerçek.',
   misWide: 'Logosundan kapısındaki QR okuyucuya kadar bir zirve.', story: 'Hikâyeyi oku', storyFull: 'Tasarım ve kodun birlikte hikâyesi',
@@ -503,6 +510,13 @@ const tr = {
   nf: 'Bu sayfa yok', nfText: 'Adres değişmiş ya da yanlış yazılmış olabilir.', home: 'Ana sayfaya dön',
 };
 const en: typeof tr = {
+  mtkb: {
+    title: 'National Technology Clubs Union (MTKB)', h: 'InnoMIS has joined the National Technology Clubs Union', tile: 'InnoMIS was accepted into TÜBİTAK’s union of student clubs.', member: 'Accredited member of MTKB', see: 'See the membership',
+    lead: 'The community whose board I sit on was accepted as an accredited member of MTKB, the union run by TÜBİTAK, Türkiye’s national research council.',
+    whatT: 'What does membership bring?', whatP: 'MTKB brings together technology and entrepreneurship clubs at Turkish universities. TÜBİTAK reviews each application and admits the clubs that qualify.', source: 'MTKB at TÜBİTAK (Turkish)',
+    gains: [['A network of clubs', 'Joint projects and partnerships with clubs at other universities.'], ['A role in TÜBİTAK events', 'Opportunities to take part in science and technology events.'], ['Training and mentoring', 'Seminars, workshops and peer training open to every member club.'], ['Access to funding calls', 'Clubs that meet the criteria can apply for the Club Development Grant.']],
+    newsT: 'Innox broke the news', newsP: 'I designed the announcement in story, post and square formats.',
+  },
   picksT: 'My picks', picksP: 'My favourites out of hundreds of pieces.', openAll: (n) => `Open all work (${n} images)`,
   selected: 'Selected work', made: 'Hardware and games', renderTag: '3D illustration', render: '3D illustration, not a photo', renderUi: '3D illustration. The interface on screen is real.',
   misWide: 'One summit, from its logo to the QR scanner at the door.', story: 'Read the story', storyFull: 'The full story, design and code together',
@@ -554,6 +568,13 @@ const en: typeof tr = {
   nf: 'This page doesn’t exist', nfText: 'The address may have changed or been mistyped.', home: 'Back to home',
 };
 const de: typeof tr = {
+  mtkb: {
+    title: 'Nationale Union der Technologieclubs (MTKB)', h: 'InnoMIS gehört jetzt zur Nationalen Union der Technologieclubs', tile: 'InnoMIS wurde in den Hochschulclub-Verbund von TÜBİTAK aufgenommen.', member: 'Akkreditiertes Mitglied der MTKB', see: 'Zur Mitgliedschaft',
+    lead: 'Die Community, in deren Vorstand ich bin, wurde als akkreditiertes Mitglied in die MTKB aufgenommen. Träger ist TÜBİTAK, der türkische Forschungsrat.',
+    whatT: 'Was bringt die Mitgliedschaft?', whatP: 'Die MTKB vernetzt Technologie- und Gründungsclubs türkischer Universitäten. TÜBİTAK prüft jede Bewerbung und nimmt geeignete Clubs auf.', source: 'MTKB bei TÜBİTAK (Türkisch)',
+    gains: [['Ein Netzwerk von Clubs', 'Gemeinsame Projekte und Kooperationen mit Clubs anderer Universitäten.'], ['Mitwirkung bei TÜBİTAK', 'Möglichkeit, bei Wissenschafts- und Technologieveranstaltungen mitzuwirken.'], ['Schulung und Mentoring', 'Seminare, Workshops und Peer-Trainings für alle Mitgliedsclubs.'], ['Zugang zu Förderaufrufen', 'Clubs, die die Kriterien erfüllen, können die Club-Förderung beantragen.']],
+    newsT: 'Innox überbrachte die Nachricht', newsP: 'Die Ankündigung habe ich als Story, Beitrag und Quadrat gestaltet.',
+  },
   picksT: 'Meine Auswahl', picksP: 'Meine Favoriten aus Hunderten Arbeiten.', openAll: (n) => `Alle Arbeiten öffnen (${n} Bilder)`,
   selected: 'Ausgewählte Arbeiten', made: 'Hardware und Spiele', renderTag: '3D-Illustration', render: '3D-Illustration, kein Foto', renderUi: '3D-Illustration. Die Oberfläche auf dem Display ist echt.',
   misWide: 'Ein Gipfel, vom Logo bis zum QR-Scanner am Eingang.', story: 'Geschichte lesen', storyFull: 'Die ganze Geschichte: Design und Code zusammen',
