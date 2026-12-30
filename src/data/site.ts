@@ -128,6 +128,8 @@ export const moreRepos: [string, string, T][] = [
   ['Prompthane', 'https://github.com/yselimygt/prompthane', { tr: 'Görsel üretim promptları için kütüphane ve yönetim paneli', en: 'Library and admin panel for image generation prompts', de: 'Bibliothek und Admin-Panel für Bild-Prompts' }],
   ['Öğrenci Takip', 'https://github.com/yselimygt/sinif-takip-main', { tr: 'Müdür, öğretmen ve öğrenci panelli yoklama ve ödev sistemi', en: 'Attendance and homework system with head, teacher and student panels', de: 'Anwesenheits- und Aufgabensystem mit Panels für Leitung, Lehrkräfte und Lernende' }],
 ];
+/** Sitenin üç bölümü: geliştirici, tasarım, organizasyonlar. */
+export type Side = 'dev' | 'design' | 'org';
 export type Project = (typeof projects)[number];
 
 const extra: Record<string, T> = {
@@ -452,6 +454,13 @@ export const certs: Record<'dev' | 'design', [string, string][]> = {
 
 /* ---------- Arayüz metinleri ---------- */
 const tr = {
+  org: 'Organizasyonlar', orgPitch: 'Zirve, webinar, atölye ve teknik geziler.', orgGo: 'Organizasyonları gör', toOrg: 'Bir de sahne arkası var',
+  events: {
+    h: 'İnsanları bir araya getiren günler düzenliyoruz.', lead: 'InnoMIS ekibiyle bir eğitim yılına zirve, webinar, atölye ve teknik geziler sığdırdık.',
+    misP: 'Sekiz konuşmacılı teknoloji ve kariyer zirvesi. Kimliğini, sahne ekranlarını ve kayıt sistemini ben hazırladım.',
+    seasonT: 'Bir yılın takvimi', seasonP: 'Afişlerini tasarladığım buluşmalar. Birine tıkla, bütün görsellerini aç.',
+    webT: 'Yedi akşam, yedi konuk', webP: 'Ocaktan marta süren, herkese açık ve ücretsiz çevrim içi buluşmalar.',
+  },
   mtkb: {
     title: 'Milli Teknoloji Kulüpler Birliği', h: 'InnoMIS artık Milli Teknoloji Kulüpler Birliği’nde', tile: 'InnoMIS, TÜBİTAK’ın kulüpler birliğine kabul edildi.', member: 'MTKB’nin akredite üyesi', see: 'Üyeliği incele',
     lead: 'Yönetim kurulunda yer aldığım topluluk, TÜBİTAK’ın yürüttüğü birliğe akredite üye olarak kabul edildi.',
@@ -474,18 +483,18 @@ const tr = {
     yourName: 'Adın', placeholder: 'Adın Soyadın', ticket: 'Katılımcı bileti', sample: 'Örnek', when: '26 Nisan 2026', where: 'Taş Bina Kültür Merkezi, Konya', certAlt: 'MIS CONNECT’26 katılım sertifikası şablonu',
     more: 'Ayrıntılar', codeSide: 'Platformun ayrıntıları', designSide: 'Kimliğin ayrıntıları',
   },
-  dev: 'Yazılım', designSide: 'Tasarım', sides: 'Portfolyo seç',
-  devRole: 'Yazılımcı', desRole: 'Tasarımcı',
+  dev: 'Geliştirici', designSide: 'Tasarım', sides: 'Portfolyo seç',
+  devRole: 'Geliştirici', desRole: 'Tasarımcı',
   english: 'İngilizce', groups: 'Topluluk',
   devPitch: 'Yapay zekâ, gömülü sistemler ve web platformları.', desPitch: 'Marka kimliği, afiş ve sosyal medya serileri.',
-  devGo: 'Yazılım portfolyosu', desGo: 'Tasarım portfolyosu',
+  devGo: 'Geliştirici portfolyosu', desGo: 'Tasarım portfolyosu',
   aboutTitle: 'Mühendislik okuyorum, ikisini de yapıyorum.',
   aboutText: 'Konya’da Elektrik-Elektronik Mühendisliği, uzaktan da Yönetim Bilişim Sistemleri okuyorum. En çok, yapay zekâ modellerini gömülü sistemlerde çalıştırmakla ilgileniyorum; projelerimin arayüzlerini de kendim çiziyorum. Hedefim, akıllı ve otonom sistemler üzerine AR-GE yapmak.',
   devH: 'Fikri çalışan ürüne çeviriyorum.', devLead: 'Etkinlik kapısındaki QR okuyucudan insansız deniz aracının yer istasyonuna kadar, tasarladığım sistemleri kendim kodluyorum.',
   desH: 'Topluluklara ve etkinliklere yüz veriyorum.', desLead: 'Bir zirvenin logosundan sahne ekranına, bir maskotun çıkartmasından ders serisine kadar.',
   more: 'Diğer işler', inspect: 'Projeyi incele',
   innoxT: 'Innox ile tanış', innoxP: 'InnoMIS’in maskotu Innox; çıkartmalarda, eğitim serilerinde ve duyurularda karşına çıkıyor.',
-  galleryT: 'Bütün işler', toDes: 'Bir de tasarımcı yanım var', toDev: 'Bir de yazılımcı yanım var',
+  galleryT: 'Bütün işler', toDes: 'Bir de tasarımcı yanım var', toDev: 'Bir de geliştirici yanım var',
   title: 'Yavuz Selim Yiğit | Geliştirici ve Tasarımcı',
   desc: 'Yavuz Selim Yiğit’in portfolyosu: yapay zekâ, gömülü sistemler, web platformları ve yüzlerce grafik tasarım işi.',
   skip: 'İçeriğe geç', menu: 'Menü', theme: 'Açık/koyu tema', language: 'Dil',
@@ -510,6 +519,13 @@ const tr = {
   nf: 'Bu sayfa yok', nfText: 'Adres değişmiş ya da yanlış yazılmış olabilir.', home: 'Ana sayfaya dön',
 };
 const en: typeof tr = {
+  org: 'Events', orgPitch: 'Summits, webinars, workshops and field trips.', orgGo: 'See the events', toOrg: 'There’s a backstage side too',
+  events: {
+    h: 'We put on days that bring people together.', lead: 'With the InnoMIS team, we fitted a summit, webinars, workshops and field trips into one academic year.',
+    misP: 'A technology and career summit with eight speakers. I made its identity, stage screens and registration system.',
+    seasonT: 'One year on the calendar', seasonP: 'Events I designed the posters for. Pick one to open all its artwork.',
+    webT: 'Seven evenings, seven guests', webP: 'Free online talks open to everyone, from January to March.',
+  },
   mtkb: {
     title: 'National Technology Clubs Union (MTKB)', h: 'InnoMIS has joined the National Technology Clubs Union', tile: 'InnoMIS was accepted into TÜBİTAK’s union of student clubs.', member: 'Accredited member of MTKB', see: 'See the membership',
     lead: 'The community whose board I sit on was accepted as an accredited member of MTKB, the union run by TÜBİTAK, Türkiye’s national research council.',
@@ -532,11 +548,11 @@ const en: typeof tr = {
     yourName: 'Your name', placeholder: 'Your Name', ticket: 'Attendee ticket', sample: 'Sample', when: '26 April 2026', where: 'Taş Bina Cultural Centre, Konya', certAlt: 'MIS CONNECT’26 certificate of attendance template',
     more: 'Details', codeSide: 'More on the platform', designSide: 'More on the identity',
   },
-  dev: 'Software', designSide: 'Design', sides: 'Choose a portfolio',
+  dev: 'Developer', designSide: 'Design', sides: 'Choose a portfolio',
   devRole: 'Developer', desRole: 'Designer',
   english: 'English', groups: 'Community',
   devPitch: 'AI, embedded systems and web platforms.', desPitch: 'Brand identities, posters and social media series.',
-  devGo: 'Software portfolio', desGo: 'Design portfolio',
+  devGo: 'Developer portfolio', desGo: 'Design portfolio',
   aboutTitle: 'I study engineering and do both.',
   aboutText: 'I study Electrical and Electronics Engineering in Konya and Management Information Systems by distance learning. What interests me most is running AI models on embedded systems, and I design the interfaces of my projects myself. My goal is R&D on intelligent and autonomous systems.',
   devH: 'I turn ideas into working products.', devLead: 'From the QR scanner at an event door to the ground station of an unmanned boat, I code the systems I design.',
@@ -568,6 +584,13 @@ const en: typeof tr = {
   nf: 'This page doesn’t exist', nfText: 'The address may have changed or been mistyped.', home: 'Back to home',
 };
 const de: typeof tr = {
+  org: 'Events', orgPitch: 'Gipfel, Webinare, Workshops und Exkursionen.', orgGo: 'Events ansehen', toOrg: 'Hinter der Bühne bin ich auch',
+  events: {
+    h: 'Wir veranstalten Tage, die Menschen zusammenbringen.', lead: 'Mit dem InnoMIS-Team haben wir Gipfel, Webinare, Workshops und Exkursionen in ein Studienjahr gepackt.',
+    misP: 'Ein Technologie- und Karrieregipfel mit acht Vortragenden. Identität, Bühnenbildschirme und Anmeldesystem stammen von mir.',
+    seasonT: 'Ein Jahr im Kalender', seasonP: 'Events, deren Plakate ich gestaltet habe. Ein Klick öffnet alle Motive.',
+    webT: 'Sieben Abende, sieben Gäste', webP: 'Kostenlose Online-Treffen für alle, von Januar bis März.',
+  },
   mtkb: {
     title: 'Nationale Union der Technologieclubs (MTKB)', h: 'InnoMIS gehört jetzt zur Nationalen Union der Technologieclubs', tile: 'InnoMIS wurde in den Hochschulclub-Verbund von TÜBİTAK aufgenommen.', member: 'Akkreditiertes Mitglied der MTKB', see: 'Zur Mitgliedschaft',
     lead: 'Die Community, in deren Vorstand ich bin, wurde als akkreditiertes Mitglied in die MTKB aufgenommen. Träger ist TÜBİTAK, der türkische Forschungsrat.',
@@ -590,18 +613,18 @@ const de: typeof tr = {
     yourName: 'Dein Name', placeholder: 'Vorname Nachname', ticket: 'Teilnahmeticket', sample: 'Muster', when: '26. April 2026', where: 'Kulturzentrum Taş Bina, Konya', certAlt: 'Vorlage des Teilnahmezertifikats von MIS CONNECT’26',
     more: 'Details', codeSide: 'Mehr zur Plattform', designSide: 'Mehr zur Identität',
   },
-  dev: 'Software', designSide: 'Design', sides: 'Portfolio wählen',
+  dev: 'Entwicklung', designSide: 'Design', sides: 'Portfolio wählen',
   devRole: 'Entwickler', desRole: 'Designer',
   english: 'Englisch', groups: 'Community',
   devPitch: 'KI, Embedded Systems und Webplattformen.', desPitch: 'Markenidentität, Plakate und Social-Media-Serien.',
-  devGo: 'Software-Portfolio', desGo: 'Design-Portfolio',
+  devGo: 'Entwickler-Portfolio', desGo: 'Design-Portfolio',
   aboutTitle: 'Ich studiere Technik und mache beides.',
   aboutText: 'Ich studiere Elektrotechnik und Elektronik in Konya und Wirtschaftsinformatik im Fernstudium. Am meisten interessiert mich, KI-Modelle auf eingebetteten Systemen auszuführen. Die Oberflächen meiner Projekte gestalte ich selbst. Mein Ziel ist F&E für intelligente und autonome Systeme.',
   devH: 'Ich mache aus Ideen funktionierende Produkte.', devLead: 'Vom QR-Scanner am Eventeingang bis zur Bodenstation eines unbemannten Boots: Ich programmiere, was ich entwerfe.',
   desH: 'Ich gebe Communitys und Events ein Gesicht.', desLead: 'Vom Logo eines Gipfels bis zur Bühne, vom Maskottchen-Sticker bis zur Lernserie.',
   more: 'Weitere Arbeiten', inspect: 'Projekt ansehen',
   innoxT: 'Das ist Innox', innoxP: 'Innox ist das Maskottchen von InnoMIS und taucht auf Stickern, in Lernserien und Ankündigungen auf.',
-  galleryT: 'Alle Arbeiten', toDes: 'Ich habe auch eine Design-Seite', toDev: 'Ich habe auch eine Software-Seite',
+  galleryT: 'Alle Arbeiten', toDes: 'Ich habe auch eine Design-Seite', toDev: 'Ich habe auch eine Entwickler-Seite',
   title: 'Yavuz Selim Yiğit | Entwicklung und Design',
   desc: 'Portfolio von Yavuz Selim Yiğit: KI, Embedded Systems, Webplattformen und Hunderte Grafikdesign-Arbeiten.',
   skip: 'Zum Inhalt', menu: 'Menü', theme: 'Helles/dunkles Design', language: 'Sprache',

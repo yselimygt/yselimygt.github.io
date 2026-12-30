@@ -1,27 +1,40 @@
 ---
-// Diğer portfolyoya geçiş bandı, o tarafın renkleriyle.
-import { ui, url, image, type Lang } from '../data/site';
-interface Props { lang: Lang; to: 'dev' | 'design' }
-const { lang, to } = Astro.props;
+// Diğer iki portfolyoya geçiş kartları, her biri kendi tarafının renkleriyle.
+import { ui, url, image, type Lang, type Side } from '../data/site';
+interface Props { lang: Lang; from: Side }
+const { lang, from } = Astro.props;
 const t = ui[lang];
-const pics = to === 'design' ? ['innoxa-sor-5', 'webinarlar-11', 'ozel-gunler-5'].map((n) => ({ ...image(n), src: `/works/${n}.webp` })) : ['mis', 'skillraf', 'takimplus'].map((n) => ({ w: 1600, h: 1000, src: `/shots/${n}.webp` }));
+const work = (n: string) => ({ ...image(n), src: `/works/${n}.webp` });
+const cards = [
+  { side: 'dev', path: 'projects/', h: t.toDev, go: t.devGo, pics: ['mis', 'skillraf', 'takimplus'].map((n) => ({ w: 1600, h: 1000, src: `/shots/${n}.webp` })) },
+  { side: 'design', path: 'design/', h: t.toDes, go: t.desGo, pics: ['innoxa-sor-5', 'webinarlar-11', 'ozel-gunler-5'].map(work) },
+  { side: 'org', path: 'events/', h: t.toOrg, go: t.orgGo, pics: [work('mis-sunu-9')] },
+].filter((c) => c.side !== from);
 ---
-<div class="section wrap">
-  <a class:list={['cross', to]} data-side={to} href={url(lang, to === 'design' ? 'design/' : 'projects/')}>
-    <div><h2>{to === 'design' ? t.toDes : t.toDev}</h2><span class="btn">{to === 'design' ? t.desGo : t.devGo}</span></div>
-    <div class="pics">{pics.map((p) => <img src={p.src} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
-  </a>
+<div class="section wrap crosses">
+  {cards.map((c) => (
+    <a class:list={['cross', c.side]} data-side={c.side} href={url(lang, c.path)}>
+      <div><h2>{c.h}</h2><span class="btn">{c.go}</span></div>
+      <div class="pics">{c.pics.map((p) => <img src={p.src} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
+    </a>
+  ))}
 </div>
 <style>
-  .cross { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: 24rem; padding: clamp(1.8rem, 4vw, 4rem); border-radius: var(--r); overflow: hidden; text-decoration: none; }
-  .btn { margin-top: 2rem; }
-  .pics { position: relative; align-self: stretch; }
-  .pics img { position: absolute; top: 50%; left: 50%; border-radius: 0.6rem; box-shadow: 0 25px 60px #0006; transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .design img { width: 13rem; translate: -50% -50%; }
-  .design img:nth-child(1) { translate: -105% -46%; rotate: -8deg; } .design img:nth-child(2) { translate: 5% -46%; rotate: 8deg; }
-  .design:hover img:nth-child(1) { translate: -118% -44%; rotate: -12deg; } .design:hover img:nth-child(2) { translate: 18% -44%; rotate: 12deg; }
-  .dev img { width: 27rem; max-width: 90%; translate: -50% -50%; }
-  .dev img:nth-child(1) { translate: -36% -84%; } .dev img:nth-child(2) { translate: -58% -52%; } .dev img:nth-child(3) { translate: -44% -14%; }
-  .dev:hover img:nth-child(1) { translate: -30% -94%; } .dev:hover img:nth-child(3) { translate: -38% -6%; }
-  @media (max-width: 52rem) { .cross { grid-template-columns: 1fr; } .pics { min-height: 18rem; } .design img { width: 10rem; } }
+  .crosses { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 1.6vw, 1.6rem); }
+  .cross { display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(32rem, 44vw, 42rem); padding: clamp(1.6rem, 3vw, 3rem); border-radius: var(--r); overflow: hidden; text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.6rem); }
+  .cross > :first-child { position: relative; z-index: 1; }
+  .btn { margin-top: 1.5rem; }
+  .pics { position: relative; flex: 1; margin-top: 1.5rem; }
+  .pics img { position: absolute; top: 55%; left: 50%; border-radius: 0.6rem; box-shadow: 0 25px 60px #0006; transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .design img { width: min(13rem, 38%); translate: -50% -50%; }
+  .design img:nth-child(1) { translate: -115% -46%; rotate: -8deg; } .design img:nth-child(2) { translate: 15% -46%; rotate: 8deg; }
+  .design:hover img:nth-child(1) { translate: -126% -44%; rotate: -12deg; } .design:hover img:nth-child(2) { translate: 26% -44%; rotate: 12deg; }
+  .dev img { width: min(25rem, 78%); translate: -50% -50%; }
+  .dev img:nth-child(1) { translate: -38% -74%; } .dev img:nth-child(2) { translate: -58% -48%; } .dev img:nth-child(3) { translate: -44% -18%; }
+  .dev:hover img:nth-child(1) { translate: -32% -84%; } .dev:hover img:nth-child(3) { translate: -38% -10%; }
+  .org .pics::before { content: ''; position: absolute; inset: -40% -20% -20%; background: conic-gradient(from 155deg at 32% 0, transparent, #ffd02e45 12deg, transparent 26deg), conic-gradient(from 179deg at 68% 0, transparent, #ffd02e45 13deg, transparent 26deg); }
+  .org img { width: 100%; translate: -50% -50%; box-shadow: 0 0 0 1px #ffffff1f, 0 0 80px #ff6a1f55; }
+  .org:hover img { translate: -50% -54%; }
+  @media (max-width: 52rem) { .crosses { grid-template-columns: 1fr; } .cross { min-height: 30rem; } }
 </style>

@@ -1,0 +1,83 @@
+---
+// Organizasyonlar: InnoMIS ekibiyle düzenlenen etkinlikler.
+import Base from '../../layouts/Base.astro';
+import Cross from '../../components/Cross.astro';
+import { ui, url, toLang, langPaths, image } from '../../data/site';
+import { events, webinars, day } from '../../data/events';
+export const getStaticPaths = () => langPaths();
+const lang = toLang(Astro.params.lang);
+const t = ui[lang];
+const o = t.events;
+const stage = image('mis-sunu-9');
+const gallery = url(lang, 'design/');
+---
+<Base lang={lang} side="org" path="events/" title={t.org} desc={o.lead} image="/works/mis-sunu-9.webp">
+  <section class="hero wrap"><h1>{o.h}</h1><p class="lead">{o.lead}</p></section>
+
+  <section class="wrap">
+    <a class="summit" href={url(lang, 'project/mis-connect/')}>
+      <div class="lights" aria-hidden="true"></div>
+      <img src={`/works/${stage.n}.webp`} width={stage.w} height={stage.h} alt="" />
+      <div class="say">
+        <h2>MIS CONNECT'26</h2>
+        <p>{o.misP}</p>
+        <p class="when">{t.steps.when}<br />{t.steps.where}</p>
+        <span class="btn">{t.story}</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="section wrap">
+    <div class="head"><h2>{o.seasonT}</h2><p class="lead">{o.seasonP}</p></div>
+    <ol class="season">
+      {events.map((e) => { const p = image(e.img); return (
+        <li><a href={`${gallery}#${e.work}`}>
+          <time datetime={e.from}>{day(lang, e.from, e.to)}</time>
+          <div><h3>{e.t[lang]}</h3><p>{e.d[lang]}</p><p class="soft">{e.place[lang]}</p></div>
+          <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" />
+        </a></li>
+      ); })}
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="wrap head"><h2>{o.webT}</h2><p class="lead">{o.webP}</p></div>
+    <ol class="web" tabindex="0" role="region" aria-label={o.webT}>
+      {webinars.map((w) => { const p = image(w.img); return (
+        <li><img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" /><h3>{w.t[lang]}</h3><p>{w.who}</p><p class="soft"><time datetime={w.on}>{day(lang, w.on)}</time></p></li>
+      ); })}
+    </ol>
+  </section>
+
+  <Cross lang={lang} from="org" />
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.9fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; padding-block: clamp(3rem, 8vw, 7.5rem) clamp(2.5rem, 5vw, 5rem); }
+  .hero h1 { font-size: clamp(2.7rem, 7vw, 7.2rem); }
+  .summit { position: relative; display: grid; grid-template-columns: 1fr 1.7fr; align-items: end; gap: clamp(1.5rem, 4vw, 5rem); min-height: clamp(30rem, 50vw, 52rem); padding: clamp(1.6rem, 4vw, 4rem); overflow: hidden; border-radius: var(--r); background: linear-gradient(#0a0410 62%, #2b1740); text-decoration: none; }
+  .summit > img { position: relative; order: 2; align-self: center; width: 100%; border-radius: 0.3rem; box-shadow: 0 0 0 1px #ffffff1f, 0 0 110px #ff6a1f55; }
+  .lights { position: absolute; inset: 0; background: conic-gradient(from 158deg at 58% -12%, transparent, #ffd02e47 9deg, transparent 20deg), conic-gradient(from 180deg at 82% -12%, transparent, #ffd02e47 11deg, transparent 22deg); transition: opacity 0.4s; opacity: 0.75; }
+  .summit:hover .lights { opacity: 1; }
+  .say { position: relative; } .say h2 { font-size: clamp(2.4rem, 4.6vw, 4.8rem); }
+  .say p { margin-top: 1rem; font-size: 1.15rem; line-height: 1.45; } .say .when { font-weight: 600; color: var(--accent); } .say .btn { margin-top: 1.7rem; }
+  .head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2rem clamp(2rem, 5vw, 6rem); align-items: end; }
+  .season { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .season li { border-top: 1px solid var(--line); }
+  .season a { display: grid; grid-template-columns: 1fr 1.9fr 9rem; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding-block: clamp(1.1rem, 1.8vw, 1.7rem); text-decoration: none; }
+  .season time { padding-top: 0.25rem; font-size: clamp(1.15rem, 1.7vw, 1.6rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: var(--accent); }
+  .season h3 { font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; }
+  .season p { max-width: 36rem; margin-top: 0.5rem; } .season .soft { margin-top: 0.1rem; }
+  .season img { width: 9rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.6rem; transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .season a:hover img { scale: 1.12; rotate: -3deg; }
+  .web { display: flex; gap: clamp(0.9rem, 1.4vw, 1.4rem); margin-top: clamp(2rem, 4vw, 3.5rem); padding: 0 var(--gut) 1rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #5a4570 transparent; }
+  .web li { flex: 1 0 10.2rem; width: 10.2rem; } .web img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0.7rem; }
+  .web h3 { margin: 0.9rem 0 0.35rem; } .web p { font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 60rem) {
+    .hero, .head, .summit { grid-template-columns: 1fr; }
+    .summit { align-content: space-between; min-height: 0; } .summit > img { order: 0; }
+  }
+  @media (max-width: 40rem) {
+    .web li { flex-basis: 13rem; }
+    .season a { grid-template-columns: 1fr 5.5rem; align-items: start; } .season time { grid-column: 1 / -1; } .season img { width: 5.5rem; }
+  }
+</style>

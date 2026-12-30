@@ -18,7 +18,7 @@ const rnd = () => (k = (k * 16807) % 2147483647) / 2147483647;
 const eye = (x: number, y: number) => [[0, 0], [14, 0], [0, 14]].some(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
 const dots = Array.from({ length: 441 }, (_, i) => [i % 21, Math.floor(i / 21)]).filter(([x, y]) => !eye(x, y) && rnd() > 0.52);
 ---
-<Base lang={lang} side="dev" path="project/mis-connect/" title="MIS CONNECT'26" desc={s.lead} image={`/works/${stage.n}.webp`}>
+<Base lang={lang} side="dev" tab="org" path="project/mis-connect/" title="MIS CONNECT'26" desc={s.lead} image={`/works/${stage.n}.webp`}>
   <article class="story">
     <section class="open wrap">
       <h1><img src="/works/mis-logo-1.webp" width="1000" height="1000" alt="MIS CONNECT'26, Technology & Career Summit" /></h1>

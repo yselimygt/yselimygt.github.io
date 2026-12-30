@@ -2,9 +2,9 @@
 import '@fontsource-variable/host-grotesk/index.css';
 import '../styles/global.css';
 import Flag from '../components/Flag.astro';
-import { ui, url, langs, contact, type Lang } from '../data/site';
-interface Props { lang: Lang; path?: string; title?: string; desc?: string; image?: string; noindex?: boolean; side?: 'dev' | 'design'; home?: boolean }
-const { lang, path = '', title, desc, image = '/ysy-logo.png', noindex, side = 'dev', home } = Astro.props;
+import { ui, url, langs, contact, type Lang, type Side } from '../data/site';
+interface Props { lang: Lang; path?: string; title?: string; desc?: string; image?: string; noindex?: boolean; side?: Side; /** Üst menüde seçili görünecek bölüm, side'dan farklıysa. */ tab?: Side; home?: boolean }
+const { lang, path = '', title, desc, image = '/ysy-logo.png', noindex, side = 'dev', tab = side, home } = Astro.props;
 const t = ui[lang];
 const names = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
 const full = title ? `${title} | Yavuz Selim Yiğit` : t.title;
@@ -32,7 +32,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
     <meta property="og:url" content={abs(url(lang, path))} />
     <meta property="og:image" content={abs(image)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content={side === 'dev' ? '#060a14' : '#f1f2f6'} />
+    <meta name="theme-color" content={{ dev: '#060a14', design: '#f1f2f6', org: '#150b22' }[side]} />
     <link rel="icon" type="image/png" href="/ysy-logo.png" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
   </head>
@@ -41,8 +41,9 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
     <header class:list={{ home }}>
       <a class="logo" href={url(lang)} aria-label="Yavuz Selim Yiğit">ysy<i></i></a>
       <nav class="switch" aria-label={t.sides}>
-        <a href={url(lang, 'projects/')} aria-current={!home && side === 'dev' ? 'page' : undefined}>{t.dev}</a>
-        <a href={url(lang, 'design/')} aria-current={!home && side === 'design' ? 'page' : undefined}>{t.designSide}</a>
+        <a href={url(lang, 'projects/')} aria-current={!home && tab === 'dev' ? 'page' : undefined}>{t.dev}</a>
+        <a href={url(lang, 'design/')} aria-current={!home && tab === 'design' ? 'page' : undefined}>{t.designSide}</a>
+        <a href={url(lang, 'events/')} aria-current={!home && tab === 'org' ? 'page' : undefined}>{t.org}</a>
       </nav>
       <div class="end">
         <nav class="langs" aria-label={t.language}>
@@ -94,11 +95,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
   .end .langs a { padding: 0.6rem 0.35rem; border-radius: 99px; opacity: 0.6; transition: opacity 0.2s; }
   .end .langs a:hover, .end .langs a[aria-current] { opacity: 1; }
   .langs a[aria-current] :global(svg) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
-  .home .langs a[aria-current] :global(svg) { box-shadow: 0 0 0 2px #f1f2f6, 0 0 0 4px var(--orange); }
-  /* Ana sayfada sağ yarı aydınlık zemindedir */
   .home { position: absolute; inset: 0 0 auto; }
-  .home .end { color: #14121f; }
-  .home .end a { text-decoration-color: var(--orange); }
   .home .switch { background: #0e1526; color: #eef3fb; backdrop-filter: none; box-shadow: 0 0 0 1px #ffffff24; }
   footer { padding-top: var(--gap); padding-bottom: 3.5rem; }
   footer h2 { max-width: 13em; }
@@ -111,10 +108,8 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
     header { grid-template-columns: 1fr auto; }
     .switch { position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); translate: -50%; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px #0005; }
     .talk, .home .switch { display: none; }
-    .home .end { color: inherit; }
-    .home .langs a[aria-current] :global(svg) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan); }
     .end .langs a { padding-inline: 0.6rem; }
-    .home .end a { text-decoration-color: var(--cyan); }
+    .switch a { padding-inline: clamp(0.6rem, 3vw, 1.35rem); font-size: clamp(0.9rem, 4vw, 1.0625rem); white-space: nowrap; }
     footer { padding-bottom: 7rem; }
   }
 </style>

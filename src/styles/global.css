@@ -4,9 +4,11 @@
   --r: clamp(1rem, 1.8vw, 1.75rem);
   --cyan: #1fe0f2;
   --orange: #ff6a1f;
+  --yellow: #ffd02e;
 }
-/* Yazılımcı tarafı: gece mavisi. Tasarımcı tarafı: aydınlık. */
+/* Yazılımcı tarafı: gece mavisi. Tasarımcı tarafı: aydınlık. Organizasyonlar: sahne moru. */
 [data-side='dev'] { --bg: #060a14; --card: #0e1526; --text: #eef3fb; --soft: #9aa8bf; --line: #1e2940; --accent: var(--cyan); --on: #04121a; color-scheme: dark; }
+[data-side='org'] { --bg: #150b22; --card: #21132f; --text: #f7f1fb; --soft: #b7a6c6; --line: #38264a; --accent: var(--yellow); --on: #1d1300; color-scheme: dark; }
 [data-side='design'] { --bg: #f1f2f6; --card: #ffffff; --text: #14121f; --soft: #5d5a6b; --line: #d8dae3; --accent: var(--orange); --on: #1c0a00; color-scheme: light; }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
