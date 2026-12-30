@@ -8,7 +8,7 @@ export const getStaticPaths = () => langPaths();
 const lang = toLang(Astro.params.lang);
 const t = ui[lang];
 const m = t.mtkb;
-const posters = ['mtkb-2', 'mtkb-1', 'mtkb-3', 'mtkb-4'].map(image);
+const [main, ...posters] = ['mtkb-1', 'mtkb-2', 'mtkb-3', 'mtkb-4'].map(image);
 ---
 <Base lang={lang} side="dev" path="project/mtkb/" title={m.title} desc={m.lead} image="/works/mtkb-3.webp">
   <article class="wrap">
@@ -16,7 +16,7 @@ const posters = ['mtkb-2', 'mtkb-1', 'mtkb-3', 'mtkb-4'].map(image);
 
     <div class="cards">
       <div class="red"><MtkbLogo label="Milli Teknoloji Kulüpler Birliği" /></div>
-      <a class="club" href="https://innomis.tr/"><img src="/img/firma/innomis.webp" width="192" height="192" alt="" /><span><strong>InnoMIS Community</strong>{m.member}</span></a>
+      <a class="club" href="https://innomis.tr/"><img {...pic(`/works/${main.n}.webp`, main.w, '(max-width: 60rem) 95vw, 29vw')} width={main.w} height={main.h} alt={`InnoMIS Community: ${main.work.title[lang]}`} /></a>
     </div>
 
     <section class="two">
@@ -25,8 +25,8 @@ const posters = ['mtkb-2', 'mtkb-1', 'mtkb-3', 'mtkb-4'].map(image);
     </section>
 
     <section class="news">
-      <div class="two"><h2>{m.newsT}</h2><p class="lead">{m.newsP}</p></div>
-      <div class="posters">{posters.map((p) => <img style={`--r:${p.w / p.h}`} {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 47vw, 24vw')} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+      <div><h2>{m.newsT}</h2><p class="lead">{m.newsP}</p></div>
+      <div class="posters">{posters.map((p) => <img style={`--r:${p.w / p.h}`} {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 47vw, 25vw')} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
     </section>
 
     <a class="next" href={url(lang, 'project/mis-connect/')}><span class="soft">{t.next}</span><strong>MIS CONNECT'26</strong></a>
@@ -37,14 +37,13 @@ const posters = ['mtkb-2', 'mtkb-1', 'mtkb-3', 'mtkb-4'].map(image);
   .top { display: grid; grid-template-columns: 1.9fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; }
   h1 { font-size: clamp(2.5rem, 6.2vw, 6.4rem); }
   .cards { display: grid; grid-template-columns: 2.3fr 1fr; gap: clamp(1rem, 1.6vw, 1.6rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-  .red { display: grid; place-items: center; min-height: clamp(17rem, 36vw, 36rem); padding: clamp(2rem, 6vw, 6rem); border-radius: var(--r); background: var(--red); color: #fff; }
+  .red { display: grid; place-items: center; min-height: 17rem; padding: clamp(2rem, 6vw, 6rem); border-radius: var(--r); background: var(--red); color: #fff; }
   .red :global(svg) { width: min(100%, 41rem); }
   .red :global(.wing) { animation: kon 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   @keyframes kon { from { opacity: 0; translate: 46px -34px; } }
-  .club { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 2.6vw, 2.6rem); border-radius: var(--r); background: #fff; color: #16131a; text-decoration: none; }
-  .club img { width: clamp(7rem, 15vw, 15rem); margin: -4% 0 0 -4%; }
-  .club span { font-size: 1.12rem; line-height: 1.45; }
-  .club strong { display: block; font-size: clamp(1.5rem, 2.1vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 0.3rem; }
+  .club { display: block; overflow: hidden; border-radius: var(--r); box-shadow: 0 0 0 1px var(--line); }
+  .club img { width: 100%; transition: scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .club:hover img { scale: 1.03; }
   section { margin-top: var(--gap); }
   .two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem clamp(2rem, 6vw, 7rem); }
   h2 + .lead { margin-top: 1.4rem; } .go { margin-top: 1.8rem; }
@@ -52,16 +51,15 @@ const posters = ['mtkb-2', 'mtkb-1', 'mtkb-3', 'mtkb-4'].map(image);
   dl div { padding-block: 1.5rem; border-top: 1px solid var(--line); } dl div:first-child { padding-top: 0; border: 0; }
   dt { font-size: clamp(1.3rem, 1.9vw, 1.75rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
   dd { max-width: 38rem; margin-top: 0.5rem; color: var(--soft); }
-  .news .two { align-items: end; }
-  .posters { display: flex; gap: clamp(0.8rem, 1.4vw, 1.4rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .news { display: grid; grid-template-columns: 1fr 1.9fr; gap: 2rem clamp(2rem, 5vw, 6rem); align-items: center; }
+  .posters { display: flex; gap: clamp(0.8rem, 1.4vw, 1.4rem); }
   .posters img { flex: var(--r) 1 0; min-width: 0; border-radius: 0.7rem; box-shadow: 0 0 0 1px var(--line); }
   .next { display: block; margin-top: var(--gap); padding-top: 1.8rem; border-top: 1px solid var(--line); text-decoration: none; }
   .next span { display: block; }
   .next strong { display: inline-block; font-size: clamp(2.2rem, 6vw, 5.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.045em; }
   .next:hover strong { color: var(--accent); }
   @media (max-width: 60rem) {
-    .top, .cards, .two { grid-template-columns: 1fr; }
-    .club { flex-direction: row; align-items: center; justify-content: start; gap: 1.2rem; } .club img { width: 6rem; margin: 0; }
-    .posters { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } .posters img { width: 100%; }
+    .top, .cards, .two, .news { grid-template-columns: 1fr; }
+    .posters { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } .posters img { width: 100%; } .posters img:first-child { grid-row: span 2; }
   }
 </style>

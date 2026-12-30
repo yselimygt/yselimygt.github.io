@@ -12,7 +12,7 @@ export const toLang = (p?: string): Lang => (p === 'en' || p === 'de' ? p : 'tr'
 export const url = (lang: Lang, path = '') => `${lang === 'tr' ? '' : '/' + lang}/${path}`;
 
 export const contact = {
-  email: 'mail@yavuzselimyigit.com',
+  email: 'info@yavuzselimyigit.com',
   others: ['yavuzselimyigit@gmail.com', 'yavuzselimyigit@viperadev.com', 'yavuzselimyigit@innomis.tr'],
   phone: '+90 535 596 10 46',
   linkedin: 'https://linkedin.com/in/yavuz-selim-yigit',
