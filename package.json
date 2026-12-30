@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "gorsel": "node scripts/kucult.mjs"
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^6.0.0",

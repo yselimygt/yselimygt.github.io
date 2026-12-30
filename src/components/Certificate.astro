@@ -1,12 +1,13 @@
 ---
 // MIS CONNECT sertifika şablonu; adı ziyaretçi yazar. "Örnek" damgası bilerek kalıcı.
+import { pic } from '../data/pic';
 import { image } from '../data/site';
 interface Props { label: string; sample: string; name: string }
 const { label, sample, name } = Astro.props;
 const c = image('mis-baski-3');
 ---
 <div class="cert">
-  <img src={`/works/${c.n}.webp`} width={c.w} height={c.h} alt={label} loading="lazy" />
+  <img {...pic(`/works/${c.n}.webp`, c.w, '(max-width: 60rem) 95vw, 54vw')} width={c.w} height={c.h} alt={label} loading="lazy" />
   <output data-name>{name}</output>
   <i>{sample}</i>
 </div>

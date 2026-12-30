@@ -1,5 +1,6 @@
 ---
 // InnoMIS'in Milli Teknoloji Kulüpler Birliği üyeliği. Avantajlar TÜBİTAK çağrı metninden özetlendi.
+import { pic } from '../../../data/pic';
 import Base from '../../../layouts/Base.astro';
 import MtkbLogo from '../../../components/MtkbLogo.astro';
 import { ui, url, toLang, langPaths, image } from '../../../data/site';
@@ -25,7 +26,7 @@ const posters = ['mtkb-2', 'mtkb-1', 'mtkb-3', 'mtkb-4'].map(image);
 
     <section class="news">
       <div class="two"><h2>{m.newsT}</h2><p class="lead">{m.newsP}</p></div>
-      <div class="posters">{posters.map((p) => <img style={`--r:${p.w / p.h}`} src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+      <div class="posters">{posters.map((p) => <img style={`--r:${p.w / p.h}`} {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 47vw, 24vw')} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
     </section>
 
     <a class="next" href={url(lang, 'project/mis-connect/')}><span class="soft">{t.next}</span><strong>MIS CONNECT'26</strong></a>

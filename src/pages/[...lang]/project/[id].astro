@@ -1,6 +1,8 @@
 ---
+import { pic } from '../../../data/pic';
 import Base from '../../../layouts/Base.astro';
 import Clip from '../../../components/Clip.astro';
+import Gallery from '../../../components/Gallery.astro';
 import { ui, url, toLang, langPaths, projects, projectText, period, image } from '../../../data/site';
 export const getStaticPaths = () => langPaths().flatMap(({ params }) => projects.map((p) => ({ params: { ...params, id: p.id } })));
 const lang = toLang(Astro.params.lang);
@@ -17,15 +19,15 @@ const alt = `${p.name[lang]}, ${p.kind[lang]}`;
     <p class="lead kind">{p.kind[lang]}</p>
     {p.shots && (
       <div class="stage" style={`--glow:${p.glow}`}>
-        {p.clip ? <Clip name={p.clip} /> : <img src={`/shots/${p.shots[0]}.webp`} width="1600" height="1000" alt={alt} />}
-        {p.phone && <img class="phone" src={`/shots/${p.phone}.webp`} width="640" height="1385" alt="" />}
+        {p.clip ? <Clip name={p.clip} /> : <img {...pic(`/shots/${p.shots[0]}.webp`, 1600, '(max-width: 60rem) 90vw, 78vw')} width="1600" height="1000" alt={alt} />}
+        {p.phone && <img class="phone" {...pic(`/shots/${p.phone}.webp`, 640, '17vw')} width="640" height="1385" alt="" />}
       </div>
     )}
     {!p.shots && p.photos && (
       <div class:list={['photos', { duo: p.photos.length === 2 }]}>
         {p.photos.map(([n, w, h], k) => (
           <figure>
-            <img src={`/foto/${n}.webp`} width={w} height={h} alt={alt} />
+            <img {...pic(`/foto/${n}.webp`, w, '95vw')} width={w} height={h} alt={alt} />
             {p.render && k === 0 && <figcaption class="soft">{p.id === 'vipodeck' ? t.renderUi : t.render}</figcaption>}
           </figure>
         ))}
@@ -53,15 +55,16 @@ const alt = `${p.name[lang]}, ${p.kind[lang]}`;
         ))}
       </div>
     </div>
-    {p.shots?.[1] && <img class="second" src={`/shots/${p.shots[1]}.webp`} width="1600" height="1000" alt={alt} loading="lazy" />}
-    {p.shots && p.photos?.map(([n, w, h]) => <img class="second" src={`/foto/${n}.webp`} width={w} height={h} alt={alt} loading="lazy" />)}
+    {p.shots?.[1] && <img class="second" {...pic(`/shots/${p.shots[1]}.webp`, 1600, '95vw')} width="1600" height="1000" alt={alt} loading="lazy" />}
+    {p.shots && p.photos?.map(([n, w, h]) => <img class="second" {...pic(`/foto/${n}.webp`, w, '95vw')} width={w} height={h} alt={alt} loading="lazy" />)}
     {p.works && (
       <div class="pics">
-        {p.works.map(image).map((m) => <a href={`${url(lang, 'design/')}#${m.work.id}`}><img src={`/works/${m.n}.webp`} width={m.w} height={m.h} alt={m.work.title[lang]} loading="lazy" /></a>)}
+        {p.works.map(image).map((m) => <a href={`${url(lang, 'design/')}#${m.work.id}`} data-id={m.work.id} data-img={m.n}><img {...pic(`/works/${m.n}.webp`, m.w, '(max-width: 52rem) 47vw, 31vw')} width={m.w} height={m.h} alt={m.work.title[lang]} loading="lazy" /></a>)}
       </div>
     )}
     <a class="next" href={url(lang, `project/${next.id}/`)}><span class="soft">{t.next}</span><strong>{next.name[lang]}</strong></a>
   </article>
+  {p.works && <Gallery lang={lang} ids={p.works.map((n) => image(n).work.id)} />}
 </Base>
 <style>
   article { padding-top: clamp(3rem, 8vw, 7rem); }

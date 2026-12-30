@@ -1,4 +1,5 @@
 ---
+import { pic } from '../../data/pic';
 import Base from '../../layouts/Base.astro';
 import OrgLogo from '../../components/OrgLogo.astro';
 import MtkbLogo from '../../components/MtkbLogo.astro';
@@ -23,9 +24,9 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
         <a class="btn" href={url(lang, 'projects/')}>{t.devGo}</a>
       </div>
       <div class="screens" aria-hidden="true">
-        <img class="s1" src="/shots/mis.webp" width="1600" height="1000" alt="" />
-        <img class="s2" src="/shots/skillraf.webp" width="1600" height="1000" alt="" />
-        <img class="s3" src="/shots/takimplus-mobil.webp" width="640" height="1385" alt="" />
+        <img class="s1" {...pic('/shots/mis.webp', 1600, '(max-width: 60rem) 80vw, 24vw')} width="1600" height="1000" alt="" />
+        <img class="s2" {...pic('/shots/skillraf.webp', 1600, '(max-width: 60rem) 88vw, 27vw')} width="1600" height="1000" alt="" />
+        <img class="s3" {...pic('/shots/takimplus-mobil.webp', 640, '(max-width: 60rem) 24vw, 7vw')} width="640" height="1385" alt="" />
       </div>
     </div>
     <div class="half design" data-side="design">
@@ -36,7 +37,7 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
         <a class="btn" href={url(lang, 'design/')}>{t.desGo}</a>
       </div>
       <div class="posters" aria-hidden="true">
-        {cols.map((c) => <div>{c.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" />)}</div>)}
+        {cols.map((c) => <div>{c.map((p) => <img {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 38vw, 12vw')} width={p.w} height={p.h} alt="" />)}</div>)}
       </div>
     </div>
     <div class="half org" data-side="org">
@@ -46,7 +47,7 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
         <p>{t.orgPitch}</p>
         <a class="btn" href={url(lang, 'events/')}>{t.orgGo}</a>
       </div>
-      <div class="show" aria-hidden="true"><img src="/works/mis-sunu-9.webp" width="960" height="540" alt="" /></div>
+      <div class="show" aria-hidden="true"><img {...pic('/works/mis-sunu-9.webp', 960, '(max-width: 60rem) 88vw, 28vw')} width="960" height="540" alt="" /></div>
     </div>
   </section>
 
@@ -55,18 +56,18 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
     <div class="picks">
       <a class="p-mis" href={url(lang, 'project/mis-connect/')}>
         <div class="t"><h3>MIS CONNECT'26</h3><p>{t.misWide}</p><span class="btn">{t.story}</span></div>
-        <div class="fan">{mis.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
+        <div class="fan">{mis.map((p) => <img {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 42vw, 20vw')} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
       </a>
       <a class="p-raf" href={url(lang, 'project/skillraf/')}><div class="t"><h3>SkillRaf</h3><p>{raf.kind[lang]}</p></div><div class="scr"><Clip name="skillraf" /></div></a>
-      <a class="p-inx" href={`${url(lang, 'design/')}#innox`}><div class="t"><h3>Innox</h3><p>{t.innoxP}</p></div><div class="stk">{innox.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" />)}</div></a>
-      <a class="p-pic" href={url(lang, 'project/soul-of-mask/')}><img src="/foto/oyun-heykel.webp" width="800" height="440" alt="" loading="lazy" /><div class="t"><h3>Soul of the Mask</h3><p>{soul.kind[lang]}</p></div></a>
-      <a class="p-pic" href={url(lang, 'project/vipodeck/')}><img src="/foto/vipodeck.webp" width="1600" height="1067" alt="" loading="lazy" /><small>{t.renderTag}</small><div class="t"><h3>VipoDeck</h3><p>{deck.kind[lang]}</p></div></a>
+      <a class="p-inx" href={`${url(lang, 'design/')}#innox`}><div class="t"><h3>Innox</h3><p>{t.innoxP}</p></div><div class="stk">{innox.map((p) => <img {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 42vw, 13vw')} width={p.w} height={p.h} alt="" loading="lazy" />)}</div></a>
+      <a class="p-pic" href={url(lang, 'project/soul-of-mask/')}><img {...pic('/foto/oyun-heykel.webp', 800, '(max-width: 60rem) 95vw, 47vw')} width="800" height="440" alt="" loading="lazy" /><div class="t"><h3>Soul of the Mask</h3><p>{soul.kind[lang]}</p></div></a>
+      <a class="p-pic" href={url(lang, 'project/vipodeck/')}><img {...pic('/foto/vipodeck.webp', 1600, '(max-width: 60rem) 95vw, 47vw')} width="1600" height="1067" alt="" loading="lazy" /><small>{t.renderTag}</small><div class="t"><h3>VipoDeck</h3><p>{deck.kind[lang]}</p></div></a>
       <a class="p-mtkb" href={url(lang, 'project/mtkb/')}><div class="t"><h3>{t.mtkb.tile}</h3><span class="btn">{t.mtkb.see}</span></div><MtkbLogo label="Milli Teknoloji Kulüpler Birliği" /></a>
     </div>
   </section>
 
   <section class="section wrap about">
-    <img src="/img/odul-toreni.webp" width="800" height="800" alt={t.photoAlt} loading="lazy" />
+    <img {...pic('/img/odul-toreni.webp', 800, '(max-width: 60rem) 95vw, 40vw')} width="800" height="800" alt={t.photoAlt} loading="lazy" />
     <div>
       <h2>{t.aboutTitle}</h2>
       <p class="lead">{t.aboutText}</p>
@@ -84,7 +85,7 @@ const cols = [['webinarlar-2', 'ozel-gunler-5', 'innox-cikartma-2'], ['innoxa-so
     <div class="awards">
       <article class="a1">
         <div><h3>{t.a1}</h3><p class="soft">{t.a1o}</p><p>{t.a1t}</p><a class="link" href="/img/prize/kbb-gm-to-smeiyt/sonuclar.pdf">{t.a1l}</a></div>
-        <img src="/img/kupa.webp" width="1024" height="1536" alt="" loading="lazy" />
+        <img {...pic('/img/kupa.webp', 1024, '(max-width: 60rem) 34vw, 17vw')} width="1024" height="1536" alt="" loading="lazy" />
       </article>
       <article class="a2">
         <div><h3>{t.a2}</h3><p class="soft">{t.a2o}</p><p>{t.a2t}</p><a class="link" href={url(lang, 'project/soul-of-mask/')}>{t.a2l}</a></div>

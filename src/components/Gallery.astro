@@ -1,0 +1,105 @@
+---
+// Tam ekran galeri. Sayfadaki data-id taşıyan bağlantılar, sayfadan ayrılmadan burada açılır.
+import { ui, works, type Lang } from '../data/site';
+interface Props { lang: Lang; ids: string[] }
+const { lang, ids } = Astro.props;
+const t = ui[lang];
+const data = Object.fromEntries(works.filter((w) => ids.includes(w.id)).map((w) => [w.id, { t: w.title[lang], c: t.pieces(w.images.length), i: w.images.map((x) => [x.n, x.w, x.h]) }]));
+---
+<dialog aria-labelledby="d-title">
+  <div class="bar">
+    <p><strong id="d-title"></strong> <span class="count"></span></p>
+    <div>
+      <button type="button" class="prev" aria-label={t.prev}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <button type="button" class="nxt" aria-label={t.nextImg}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      <button type="button" class="x" aria-label={t.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    </div>
+  </div>
+  <div class="film" tabindex="0" role="region" aria-labelledby="d-title"></div>
+</dialog>
+<script type="application/json" id="works" is:inline set:html={JSON.stringify(data).replaceAll('<', '\\u003c')} />
+<script>
+  type W = { t: string; c: string; i: [string, number, number][] };
+  const data: Record<string, W> = JSON.parse(document.getElementById('works')!.textContent!);
+  const dlg = document.querySelector('dialog')!;
+  const film = dlg.querySelector<HTMLElement>('.film')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function open(id: string, from?: string) {
+    const w = data[id];
+    dlg.querySelector('#d-title')!.textContent = w.t;
+    dlg.querySelector('.count')!.textContent = w.c;
+    film.replaceChildren(...w.i.map(([n, width, height], k) => {
+      const im = new Image(width, height);
+      im.loading = k < 3 ? 'eager' : 'lazy';
+      im.alt = `${w.t}, ${k + 1}/${w.i.length}`;
+      im.style.setProperty('--r', String(width / height));
+      // Büyük görsel inene kadar yerinde küçük sürümü görünür.
+      if (width >= 432 && k < 6) {
+        im.style.background = `url(/k/works/${n}-360.webp) 0 0 / 100% 100%`;
+        im.onload = () => (im.style.background = '');
+      }
+      im.src = `/works/${n}.webp`;
+      return im;
+    }));
+    if (!dlg.open) dlg.showModal();
+    dest = null;
+    const at = from ? w.i.findIndex(([n]) => n === from) : 0;
+    const target = film.children[at] as HTMLElement;
+    film.scrollLeft = at > 0 ? target.offsetLeft - film.offsetLeft + target.offsetWidth / 2 - film.clientWidth / 2 : 0;
+    film.focus({ preventScroll: true });
+  }
+  // Kaydırma sürerken art arda basılırsa hedef konumdan devam eder.
+  let dest: number | null = null;
+  film.addEventListener('scrollend', () => (dest = null));
+  film.addEventListener('pointerdown', () => (dest = null));
+  film.addEventListener('wheel', () => (dest = null), { passive: true });
+  const step = (d: number) => {
+    const max = film.scrollWidth - film.clientWidth;
+    const goals = ([...film.children] as HTMLElement[]).map((x) =>
+      Math.min(max, Math.max(0, x.offsetLeft - film.offsetLeft + x.offsetWidth / 2 - film.clientWidth / 2)));
+    const pos = dest ?? film.scrollLeft;
+    const goal = d > 0 ? goals.find((g) => g > pos + 4) : goals.findLast((g) => g < pos - 4);
+    if (goal === undefined) return;
+    dest = goal;
+    film.scrollTo({ left: goal, behavior: calm ? 'auto' : 'smooth' });
+  };
+  // Galeri tıklanan sayfanın üstünde açılır; kapatınca da tarayıcının geri tuşunda da aynı sayfada kalınır.
+  const shown = () => { const id = decodeURIComponent(location.hash.slice(1)); return Object.hasOwn(data, id) ? id : ''; };
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLElement>('a[data-id]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !Object.hasOwn(data, a.dataset.id!)) return;
+    e.preventDefault();
+    history.pushState({ gallery: true }, '', '#' + a.dataset.id);
+    open(a.dataset.id!, a.dataset.img);
+  });
+  const sync = () => { const id = shown(); if (id) open(id); else if (dlg.open) dlg.close(); };
+  addEventListener('popstate', sync);
+  dlg.addEventListener('close', () => {
+    if (!shown()) return;
+    if (history.state?.gallery) history.back(); else history.replaceState(null, '', location.pathname);
+  });
+  dlg.querySelector('.prev')!.addEventListener('click', () => step(-1));
+  dlg.querySelector('.nxt')!.addEventListener('click', () => step(1));
+  dlg.querySelector('.x')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  film.addEventListener('click', (e) => { if (e.target === film) dlg.close(); });
+  sync();
+</script>
+<style>
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #14121f; color: #fff; }
+  dialog[open] { display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem var(--gut); }
+  .bar > div { display: flex; gap: 0.3rem; }
+  .bar span { color: #b7b3c6; }
+  .bar button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; background: none; }
+  .bar button:hover { background: var(--accent); color: var(--on); }
+  .bar svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; }
+  .film { flex: 1; min-height: 0; display: flex; align-items: center; gap: 1rem; overflow-x: auto; padding: 0 var(--gut) 1.5rem; overscroll-behavior: contain; }
+  .film:focus-visible { outline: none; }
+  .film :global(img) { --mh: min(100dvh - 8rem, 56rem); flex: none; width: min(100vw - 2 * var(--gut), var(--mh) * var(--r)); height: auto; }
+  .film :global(img:first-child) { margin-left: auto; } .film :global(img:last-child) { margin-right: auto; }
+</style>

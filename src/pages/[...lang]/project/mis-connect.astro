@@ -1,5 +1,6 @@
 ---
 // MIS CONNECT'26: tasarım ve kodun tek akışta anlatıldığı sayfa. Turuncu bölümler tasarım, camgöbeği bölümler kod.
+import { pic } from '../../../data/pic';
 import Base from '../../../layouts/Base.astro';
 import Clip from '../../../components/Clip.astro';
 import Certificate from '../../../components/Certificate.astro';
@@ -21,20 +22,20 @@ const dots = Array.from({ length: 441 }, (_, i) => [i % 21, Math.floor(i / 21)])
 <Base lang={lang} side="dev" tab="org" path="project/mis-connect/" title="MIS CONNECT'26" desc={s.lead} image={`/works/${stage.n}.webp`}>
   <article class="story">
     <section class="open wrap">
-      <h1><img src="/works/mis-logo-1.webp" width="1000" height="1000" alt="MIS CONNECT'26, Technology & Career Summit" /></h1>
+      <h1><img {...pic('/works/mis-logo-1.webp', 1000, '95vw')} width="1000" height="1000" alt="MIS CONNECT'26, Technology & Career Summit" /></h1>
       <p class="lead">{s.lead}</p>
     </section>
 
     <section class="band d">
       <div class="wrap two">
         <div class="say"><p class="tag">{s.drew}</p><h2>{s.c1[0]}</h2><p>{s.c1[1]}</p></div>
-        <div class="logos">{logos.map((l) => <img src={`/works/${l.n}.webp`} width={l.w} height={l.h} alt={l.work.title[lang]} loading="lazy" />)}</div>
+        <div class="logos">{logos.map((l) => <img {...pic(`/works/${l.n}.webp`, l.w, '(max-width: 60rem) 90vw, 45vw')} width={l.w} height={l.h} alt={l.work.title[lang]} loading="lazy" />)}</div>
       </div>
     </section>
 
     <section class="band d">
       <div class="wrap say wide"><p class="tag">{s.drew}</p><h2>{s.c2[0]}</h2><p>{s.c2[1]}</p></div>
-      <div class="row" tabindex="0" role="region" aria-label={s.c2[0]}>{speakers.map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+      <div class="row" tabindex="0" role="region" aria-label={s.c2[0]}>{speakers.map((p) => <img {...pic(`/works/${p.n}.webp`, p.w, '12rem')} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
     </section>
 
     <section class="band c">
@@ -53,7 +54,7 @@ const dots = Array.from({ length: 441 }, (_, i) => [i % 21, Math.floor(i / 21)])
         <div class="gate">
           <div class="ticket">
             <div class="stub">
-              <img src="/works/mis-logo-1.webp" width="1000" height="1000" alt="" loading="lazy" />
+              <img {...pic('/works/mis-logo-1.webp', 1000, '25rem')} width="1000" height="1000" alt="" loading="lazy" />
               <p class="soft">{s.ticket}</p>
               <output data-name>{s.placeholder}</output>
               <p>{s.when}<br />{s.where}</p>
@@ -75,12 +76,12 @@ const dots = Array.from({ length: 441 }, (_, i) => [i % 21, Math.floor(i / 21)])
       <div class="wrap">
         <div class="say wide"><p class="tag">{s.drew}</p><h2>{s.c5[0]}</h2><p>{s.c5[1]}</p></div>
         <div class="hall">
-          <img class="cloth" src={`/works/${flag.n}.webp`} width={flag.w} height={flag.h} alt={flag.work.title[lang]} loading="lazy" />
+          <img class="cloth" {...pic(`/works/${flag.n}.webp`, flag.w, '(max-width: 60rem) 30vw, 15vw')} width={flag.w} height={flag.h} alt={flag.work.title[lang]} loading="lazy" />
           <div class="stage">
-            <img src={`/works/${stage.n}.webp`} width={stage.w} height={stage.h} alt={stage.work.title[lang]} loading="lazy" />
-            <div>{[s2, s3, s4].map((p) => <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
+            <img {...pic(`/works/${stage.n}.webp`, stage.w, '(max-width: 60rem) 95vw, 62vw')} width={stage.w} height={stage.h} alt={stage.work.title[lang]} loading="lazy" />
+            <div>{[s2, s3, s4].map((p) => <img {...pic(`/works/${p.n}.webp`, p.w, '(max-width: 60rem) 31vw, 21vw')} width={p.w} height={p.h} alt={p.work.title[lang]} loading="lazy" />)}</div>
           </div>
-          <img class="cloth" src={`/works/${rollup.n}.webp`} width={rollup.w} height={rollup.h} alt={rollup.work.title[lang]} loading="lazy" />
+          <img class="cloth" {...pic(`/works/${rollup.n}.webp`, rollup.w, '(max-width: 60rem) 30vw, 15vw')} width={rollup.w} height={rollup.h} alt={rollup.work.title[lang]} loading="lazy" />
         </div>
       </div>
     </section>

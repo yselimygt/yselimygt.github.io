@@ -1,7 +1,9 @@
 ---
 // Organizasyonlar: InnoMIS ekibiyle düzenlenen etkinlikler.
+import { pic } from '../../data/pic';
 import Base from '../../layouts/Base.astro';
 import Cross from '../../components/Cross.astro';
+import Gallery from '../../components/Gallery.astro';
 import { ui, url, toLang, langPaths, image } from '../../data/site';
 import { events, webinars, day } from '../../data/events';
 export const getStaticPaths = () => langPaths();
@@ -17,7 +19,7 @@ const gallery = url(lang, 'design/');
   <section class="wrap">
     <a class="summit" href={url(lang, 'project/mis-connect/')}>
       <div class="lights" aria-hidden="true"></div>
-      <img src={`/works/${stage.n}.webp`} width={stage.w} height={stage.h} alt="" />
+      <img {...pic(`/works/${stage.n}.webp`, stage.w, '(max-width: 60rem) 88vw, 54vw')} width={stage.w} height={stage.h} alt="" />
       <div class="say">
         <h2>MIS CONNECT'26</h2>
         <p>{o.misP}</p>
@@ -31,10 +33,10 @@ const gallery = url(lang, 'design/');
     <div class="head"><h2>{o.seasonT}</h2><p class="lead">{o.seasonP}</p></div>
     <ol class="season">
       {events.map((e) => { const p = image(e.img); return (
-        <li><a href={`${gallery}#${e.work}`}>
+        <li><a href={`${gallery}#${e.work}`} data-id={e.work}>
           <time datetime={e.from}>{day(lang, e.from, e.to)}</time>
           <div><h3>{e.t[lang]}</h3><p>{e.d[lang]}</p><p class="soft">{e.place[lang]}</p></div>
-          <img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" />
+          <img {...pic(`/works/${p.n}.webp`, p.w, '9rem')} width={p.w} height={p.h} alt="" loading="lazy" />
         </a></li>
       ); })}
     </ol>
@@ -44,12 +46,13 @@ const gallery = url(lang, 'design/');
     <div class="wrap head"><h2>{o.webT}</h2><p class="lead">{o.webP}</p></div>
     <ol class="web" tabindex="0" role="region" aria-label={o.webT}>
       {webinars.map((w) => { const p = image(w.img); return (
-        <li><img src={`/works/${p.n}.webp`} width={p.w} height={p.h} alt="" loading="lazy" /><h3>{w.t[lang]}</h3><p>{w.who}</p><p class="soft"><time datetime={w.on}>{day(lang, w.on)}</time></p></li>
+        <li><img {...pic(`/works/${p.n}.webp`, p.w, '13rem')} width={p.w} height={p.h} alt="" loading="lazy" /><h3>{w.t[lang]}</h3><p>{w.who}</p><p class="soft"><time datetime={w.on}>{day(lang, w.on)}</time></p></li>
       ); })}
     </ol>
   </section>
 
   <Cross lang={lang} from="org" />
+  <Gallery lang={lang} ids={events.map((e) => e.work)} />
 </Base>
 <style>
   .hero { display: grid; grid-template-columns: 1.9fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; padding-block: clamp(3rem, 8vw, 7.5rem) clamp(2.5rem, 5vw, 5rem); }

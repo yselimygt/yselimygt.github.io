@@ -1,5 +1,6 @@
 ---
 // Diğer iki portfolyoya geçiş kartları, her biri kendi tarafının renkleriyle.
+import { pic } from '../data/pic';
 import { ui, url, image, type Lang, type Side } from '../data/site';
 interface Props { lang: Lang; from: Side }
 const { lang, from } = Astro.props;
@@ -15,7 +16,7 @@ const cards = [
   {cards.map((c) => (
     <a class:list={['cross', c.side]} data-side={c.side} href={url(lang, c.path)}>
       <div><h2>{c.h}</h2><span class="btn">{c.go}</span></div>
-      <div class="pics">{c.pics.map((p) => <img src={p.src} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
+      <div class="pics">{c.pics.map((p) => <img {...pic(p.src, p.w, `(max-width: 60rem) 78vw, ${{ dev: '25rem', design: '13rem', org: '42vw' }[c.side]}`)} width={p.w} height={p.h} alt="" loading="lazy" />)}</div>
     </a>
   ))}
 </div>
