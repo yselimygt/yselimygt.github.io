@@ -12,10 +12,26 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yavuz Selim Yiğit', url: abs('/'), jobTitle: ui.en.role, sameAs: [contact.linkedin, contact.github] };
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-side={side}>
   <head>
     <meta charset="utf-8" />
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline>
+      // Geçişin yönü: bölümler menüdeki sırasıyla yana kayar, proje sayfası aşağıdan açılır, dil değişince yalnızca solar.
+      if ('onpagereveal' in window) addEventListener('pagereveal', (e) => {
+        const a = window.navigation?.activation;
+        if (!e.viewTransition?.types || !a?.from?.url) return;
+        const read = (u) => new URL(u).pathname.replace(/^\/(en|de)(?=\/)/, '');
+        const from = read(a.from.url), to = read(a.entry.url);
+        const place = (p) => ['/', '/projects/', '/design/', '/events/'].indexOf(p);
+        const x = place(from), y = place(to);
+        const back = a.navigationType === 'traverse' && a.from.index > a.entry.index;
+        const type = from === to || x === 0 ? '' : y < 0 ? (x < 0 ? (back ? 'geri' : 'ileri') : 'ac') : x < 0 ? 'kapat' : y > x ? 'ileri' : 'geri';
+        if (type) e.viewTransition.types.add(type);
+      });
+      else document.documentElement.classList.add('gecissiz');
+    </script>
+    <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/*.pdf', '/*.webp'] } }] }, eagerness: 'moderate' }] })} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={desc ?? t.desc} />
