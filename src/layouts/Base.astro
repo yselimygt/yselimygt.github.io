@@ -70,11 +70,17 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
     </header>
     <main id="icerik"><slot /></main>
     <footer id="iletisim" class="wrap">
-      <h2>{t.contactTitle}</h2>
-      <p class="mail">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <button class="btn" type="button" data-copy={contact.email} data-done={t.copied} aria-live="polite">{t.copy}</button>
-      </p>
+      <div class="write">
+        <div>
+          <h2>{t.contactTitle}</h2>
+          <p class="mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        </div>
+        <form action={`mailto:${contact.email}`} data-subject={t.form.subject('{ad}')}>
+          <label><span>{t.form.name}</span><input type="text" name="ad" autocomplete="name" maxlength="80" required /></label>
+          <label><span>{t.form.msg}</span><textarea name="mesaj" rows="5" maxlength="1500" required></textarea></label>
+          <div class="send"><button class="btn" type="submit">{t.form.send}</button><p class="soft" role="status" data-sent={`${t.form.sent} ${contact.email}`}>{t.form.hint}</p></div>
+        </form>
+      </div>
       <div class="cols">
         <div><a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a><p class="soft">{t.place}</p></div>
         <ul>{contact.others.map((m) => <li><a href={`mailto:${m}`}>{m}</a></li>)}</ul>
@@ -86,11 +92,16 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
       </div>
     </footer>
     <script>
-      const copy = document.querySelector<HTMLButtonElement>('[data-copy]')!;
-      const label = copy.textContent;
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(copy.dataset.copy!); copy.textContent = copy.dataset.done!; setTimeout(() => (copy.textContent = label), 2000); }
-        catch { location.href = `mailto:${copy.dataset.copy}`; }
+      // Form hiçbir sunucuya gitmez: yazılanlar ziyaretçinin kendi mail uygulamasında hazır açılır.
+      const form = document.querySelector<HTMLFormElement>('footer form')!;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const get = (n: string) => String(new FormData(form).get(n)).trim();
+        const name = get('ad'), text = get('mesaj').replace(/\r?\n/g, '\r\n');
+        const subject = form.dataset.subject!.replace('{ad}', () => name);
+        location.href = `${form.getAttribute('action')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${text}\r\n\r\n${name}`)}`;
+        const note = form.querySelector<HTMLElement>('[role=status]')!;
+        setTimeout(() => (note.textContent = note.dataset.sent!), 1200);
       });
     </script>
   </body>
@@ -115,11 +126,19 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Yav
   .home .switch { background: #0e1526; color: #eef3fb; backdrop-filter: none; box-shadow: 0 0 0 1px #ffffff24; }
   footer { padding-top: var(--gap); padding-bottom: 3.5rem; }
   footer h2 { max-width: 13em; }
-  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .write { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 7rem); align-items: start; }
+  .mail { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  form { display: grid; gap: 1.1rem; padding: clamp(1.3rem, 2.4vw, 2.2rem); border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  label { display: grid; gap: 0.4rem; font-weight: 600; }
+  input, textarea { width: 100%; min-height: 3.1rem; padding: 0.7rem 1rem; border: 1.5px solid color-mix(in srgb, var(--soft) 65%, transparent); border-radius: 0.8rem; background: var(--bg); color: var(--text); font: inherit; font-weight: 400; }
+  textarea { min-height: 8.5rem; resize: vertical; }
+  input:focus-visible, textarea:focus-visible { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+  .send { display: flex; align-items: center; gap: 1.2rem; } .send .btn { flex: none; } .send p { font-size: 0.98rem; line-height: 1.4; overflow-wrap: anywhere; }
   .mail > a { font-size: clamp(1.2rem, 2.8vw, 2.2rem); letter-spacing: -0.02em; text-underline-offset: 0.25em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.8rem; border-top: 1px solid var(--line); }
   .cols a { display: inline-block; padding-block: 0.25rem; text-decoration: none; }
   .cols a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  @media (max-width: 60rem) { .write { grid-template-columns: 1fr; } }
   @media (max-width: 48rem) {
     header { grid-template-columns: 1fr auto; }
     .switch { position: fixed; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); translate: -50%; box-shadow: inset 0 0 0 1px var(--line), 0 10px 30px #0005; }
