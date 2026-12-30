@@ -1,6 +1,7 @@
 ---
 // Bir tarafa ait araçlar, deneyim ve sertifikalar.
 import OrgLogo from './OrgLogo.astro';
+import ToolIcon from './ToolIcon.astro';
 import { ui, tools, certs, experience, expText, period, type Lang } from '../data/site';
 interface Props { lang: Lang; side: 'dev' | 'design' }
 const { lang, side } = Astro.props;
@@ -10,7 +11,7 @@ const jobs = experience.filter((e) => e.side === side || e.side === 'both');
 <section class="section wrap">
   <h2>{t.tools}</h2>
   <dl class="tools">
-    {tools[side].map((g) => <div><dt>{g.t[lang]}</dt><dd>{g.items.join(', ')}</dd></div>)}
+    {tools[side].map((g) => <div><dt>{g.t[lang]}</dt><dd><ul>{g.items.map((x) => <li><ToolIcon name={x} />{x}</li>)}</ul></dd></div>)}
   </dl>
 </section>
 <section class="section wrap two">
@@ -39,10 +40,11 @@ const jobs = experience.filter((e) => e.side === side || e.side === 'both');
   .tools { margin-top: clamp(2rem, 4vw, 3.5rem); }
   .tools div { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 0.3rem 2rem; align-items: baseline; padding-block: clamp(1rem, 1.8vw, 1.6rem); border-top: 1px solid var(--line); }
   dt { color: var(--soft); }
-  dd { font-size: clamp(1.35rem, 2.7vw, 2.4rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+  dd ul { display: flex; flex-wrap: wrap; gap: 0.7rem clamp(1.2rem, 1.9vw, 2rem); margin: 0; font-size: clamp(1.25rem, 2vw, 1.8rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; }
+  dd li { display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; }
   .two { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4rem clamp(3rem, 8vw, 9rem); align-items: start; }
   .two h2 { font-size: clamp(1.9rem, 3.2vw, 3rem); }
-  ol, ul { margin-top: 2rem; }
+  ol, .two ul { margin-top: 2rem; }
   ol li { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; padding-block: 1.5rem; border-top: 1px solid var(--line); }
   ol h3 { font-size: 1.35rem; }
   .r { font-weight: 500; }

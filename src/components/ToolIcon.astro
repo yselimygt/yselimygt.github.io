@@ -1,0 +1,13 @@
+---
+// Araç logosu, src/data/icons.json içinden. Rengi olmayanlar yazı rengini alır; logosu olmayan kavramlar çizgi işarettir.
+import icons from '../data/icons.json';
+interface Props { name: string }
+const { name } = Astro.props;
+const i = (icons as Record<string, { d: string; v?: number; c?: string; line?: boolean }>)[name];
+const v = i?.v ?? 24;
+---
+{i && <svg viewBox={`0 0 ${v} ${v}`} aria-hidden="true" class:list={{ line: i.line }} style={i.c && `color:${i.c}`}><path d={i.d} /></svg>}
+<style>
+  svg { flex: none; width: 1.05em; height: 1.05em; fill: currentColor; }
+  .line { fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+</style>
